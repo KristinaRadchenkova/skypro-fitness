@@ -1,0 +1,110 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "./Button";
+
+type Field = {
+  name: string;
+  label: string;
+  type?: "text" | "email" | "password";
+  autoComplete?: string;
+};
+
+type Props = {
+  title: string;
+  fields: Field[];
+  submitLabel: string;
+  /** Текст ссылки-переключателя между входом и регистрацией. */
+  switchLabel: string;
+  onSwitch: () => void;
+  onSubmit: (values: Record<string, string>) => Promise<void>;
+  /** Сообщение от API (неверный пароль, занятая почта) — показывается как есть. */
+  error?: string | null;
+};
+
+/**
+ * Форма входа и регистрации. Поля и размеры из фреймов 38:716 (Log in) и 38:1076 (Sign in):
+ * инпут 280×52, обводка #d0cece, радиус 8px; кнопки-пилюли радиусом 46px.
+ *
+ * По правке заказчика поле «Логин» заменено на адрес электронной почты:
+ * type="email" + подпись «Эл. почта» (как в макете регистрации, фрейм 38:1088).
+ */
+export function AuthForm({
+  title,
+  fields,
+  submitLabel,
+  switchLabel,
+  onSwitch,
+  onSubmit,
+  error,
+}: Props) {
+  const [values, setValues] = useState<Record<string, string>>(() =>
+    Object.fromEntries(fields.map((field) => [field.name, ""])),
+  );
+  const [isSubmitting, setSubmitting] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setValidationError(null);
+    setSubmitting(true);
+    try {
+      await onSubmit(values);
+    } catch (submitError) {
+      setValidationError(
+        submitError instanceof Error ? submitError.message : "Не удалось выполнить запрос",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const message = error ?? validationError;
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="flex w-full max-w-[360px] flex-col items-center gap-[48px] rounded-card bg-white p-[40px] shadow-modal"
+      noValidate
+    >
+      <h1 className="text-[28px] leading-[1.1] font-medium">{title}</h1>
+
+      <div className="flex w-full flex-col gap-[34px]">
+        <div className="flex w-full flex-col gap-[10px]">
+          {fields.map((field) => (
+            <label key={field.name} className="w-full">
+              <span className="sr-only">{field.label}</span>
+              <input
+                name={field.name}
+                type={field.type ?? "text"}
+                autoComplete={field.autoComplete}
+                placeholder={field.label}
+                value={values[field.name]}
+                onChange={(event) =>
+                  setValues((prev) => ({ ...prev, [field.name]: event.target.value }))
+                }
+                required
+                className="h-[52px] w-full rounded-input border border-line px-[18px] text-[18px] text-ink placeholder:text-line focus:border-blue-primary focus:outline-none"
+              />
+            </label>
+          ))}
+        </div>
+
+        {message && (
+          <p role="alert" className="text-[16px] text-red-600">
+            {message}
+          </p>
+        )}
+
+        <div className="flex w-full flex-col gap-[10px]">
+          <Button type="submit" size="full" disabled={isSubmitting}>
+            {isSubmitting ? "Подождите…" : submitLabel}
+          </Button>
+          <Button type="button" size="full" variant="outline" onClick={onSwitch}>
+            {switchLabel}
+          </Button>
+        </div>
+      </div>
+    </form>
+  );
+}

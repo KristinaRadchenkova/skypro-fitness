@@ -1,0 +1,255 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { addCourse, getCourse, getCourseWorkouts } from "@/lib/api";
+import type { Course, Workout } from "@/lib/api";
+import { courseTheme } from "@/lib/course-theme";
+import { useAuth } from "@/lib/auth/AuthContext";
+import { Button } from "./Button";
+import { Header } from "./Header";
+import { SparkleIcon } from "./icons";
+import { SelectWorkoutModal } from "./SelectWorkoutModal";
+
+/**
+ * Страница курса.
+ * Пояснение к макету (60:2083): «По клику на выбранный курс неавторизованный пользователь
+ * или пользователь, не приобретавший данный курс, попадает на страницу, где может
+ * ознакомиться с его описанием».
+ *
+ * Фреймы: 29:1050 (авторизован — кнопка «Добавить курс»),
+ * 38:915 (гость — кнопка «Войдите, чтобы добавить курс»).
+ *
+ * Для купленного курса кнопка «Перейти к тренировкам» открывает модалку выбора
+ * тренировки (фрейм 38:2121) и ведёт сразу на урок: ссылка на /profile давала петлю
+ * профиль → курс → профиль.
+ */
+export function CourseScreen({ courseId }: { courseId: string }) {
+  const { token, user, refreshUser } = useAuth();
+  const router = useRouter();
+
+  const [course, setCourse] = useState<Course | null>(null);
+  const [isLoading, setLoading] = useState(true);
+  const [isBusy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [workouts, setWorkouts] = useState<Workout[] | null>(null);
+  const [pickerError, setPickerError] = useState<string | null>(null);
+  const [isPickerOpen, setPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getCourse(courseId, controller.signal)
+      .then(setCourse)
+      .catch((cause: unknown) => {
+        if (controller.signal.aborted) return;
+        setError(cause instanceof Error ? cause.message : "Не удалось загрузить курс");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [courseId]);
+
+  const isOwned = Boolean(user?.selectedCourses.includes(courseId));
+
+  // Уроки нужны для модалки выбора тренировки; грузим их только для купленного курса.
+  useEffect(() => {
+    if (!token || !isOwned) return;
+    const controller = new AbortController();
+
+    getCourseWorkouts(courseId, token, controller.signal)
+      .then(setWorkouts)
+      .catch((cause: unknown) => {
+        if (controller.signal.aborted) return;
+        setPickerError(cause instanceof Error ? cause.message : "Не удалось загрузить тренировки");
+        setWorkouts([]);
+      });
+
+    return () => controller.abort();
+  }, [courseId, token, isOwned]);
+
+  const handleAdd = useCallback(async () => {
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+    try {
+      await addCourse(token, courseId);
+      await refreshUser();
+      setNotice("Курс добавлен в «Мой профиль»");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Не удалось добавить курс");
+    } finally {
+      setBusy(false);
+    }
+  }, [token, courseId, refreshUser, router]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-surface-page">
+        <Header />
+        <p className="mx-auto max-w-content px-4 py-[80px] text-[18px] text-ink-muted sm:px-6 lg:px-0">
+          Загружаем курс…
+        </p>
+      </div>
+    );
+  }
+
+  if (error && !course) {
+    return (
+      <div className="min-h-screen bg-surface-page">
+        <Header />
+        <p
+          role="alert"
+          className="mx-auto max-w-content px-4 py-[80px] text-[18px] text-red-600 sm:px-6 lg:px-0"
+        >
+          {error}
+        </p>
+      </div>
+    );
+  }
+
+  if (!course) return null;
+
+  const theme = courseTheme(course.nameEN);
+
+  const ctaLabel = !token
+    ? "Войдите, чтобы добавить курс"
+    : isOwned
+      ? "Перейти к тренировкам"
+      : "Добавить курс";
+
+  return (
+    <div className="min-h-screen bg-surface-page">
+      <Header />
+
+      <main className="mx-auto flex w-full max-w-content flex-col gap-[60px] px-4 pt-[45px] pb-[100px] sm:px-6 lg:px-0">
+        {/* Баннер курса: 1160×310, радиус 30, название белым 60px. */}
+        <section
+          className="relative flex h-[200px] items-start overflow-hidden rounded-card px-[40px] pt-[40px] sm:h-[310px]"
+          style={{ backgroundColor: theme.color }}
+        >
+          <h1 className="relative z-10 max-w-[300px] text-[40px] leading-[1.1] font-medium text-white sm:text-[60px]">
+            {course.nameRU}
+          </h1>
+          <div className="absolute top-[-231px] left-[368px] h-[683px] w-[1023px] max-w-none">
+            <Image
+              src={theme.image}
+              alt=""
+              aria-hidden
+              fill
+              sizes="1023px"
+              className="object-cover"
+              priority
+            />
+          </div>
+        </section>
+
+        {/* «Подойдет для вас, если:» — тёмные карточки с зелёными номерами. */}
+        <section className="flex flex-col gap-[40px]">
+          <h2 className="text-[28px] leading-[1.1] font-semibold sm:text-[40px]">
+            Подойдет для вас, если:
+          </h2>
+          <ul className="flex flex-wrap gap-[17px]">
+            {course.fitting.map((item, index) => (
+              <li
+                key={item}
+                className="flex items-center gap-[25px] rounded-[28px] p-[20px]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(141.62deg, rgb(21, 23, 32) 34.98%, rgb(30, 33, 46) 91.5%)",
+                }}
+              >
+                <span className="text-[75px] leading-[1.35] font-medium text-accent">
+                  {index + 1}
+                </span>
+                <p className="max-w-[323px] text-[20px] leading-[1.1] text-white sm:text-[24px]">
+                  {item}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* «Направления» — салатовая плашка. */}
+        <section className="flex flex-col gap-[40px]">
+          <h2 className="text-[28px] leading-[1.1] font-semibold sm:text-[40px]">Направления</h2>
+          <ul className="grid grid-cols-1 gap-x-[124px] gap-y-[34px] rounded-[28px] bg-accent p-[30px] sm:grid-cols-2 xl:grid-cols-3">
+            {course.directions.map((direction) => (
+              <li key={direction} className="flex items-start gap-[8px]">
+                <SparkleIcon className="size-[26px] shrink-0" />
+                <span className="text-[20px] leading-[1.1] sm:text-[24px]">{direction}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Нижний CTA-баннер: «Начните путь к новому телу» + список преимуществ + кнопка. */}
+        <section className="relative overflow-hidden rounded-card bg-white p-[30px] shadow-card sm:p-[40px]">
+          <div className="relative z-10 flex max-w-[437px] flex-col gap-[28px]">
+            <h2 className="text-[36px] leading-none font-medium sm:text-[60px]">
+              Начните путь
+              <br />к новому телу
+            </h2>
+            <ul className="list-disc pl-[24px] text-[18px] text-ink opacity-60 sm:text-[24px]">
+              <li>проработка всех групп мышц</li>
+              <li>тренировка суставов</li>
+              <li>улучшение циркуляции крови</li>
+              <li>упражнения заряжают бодростью</li>
+              <li>помогают противостоять стрессам</li>
+            </ul>
+
+            {isOwned ? (
+              <Button onClick={() => setPickerOpen(true)} size="full">
+                {ctaLabel}
+              </Button>
+            ) : (
+              <Button onClick={handleAdd} size="full" disabled={isBusy}>
+                {isBusy ? "Добавляем…" : ctaLabel}
+              </Button>
+            )}
+
+            {notice && (
+              <p role="status" className="text-[16px] text-ink-soft">
+                {notice}
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="text-[16px] text-red-600">
+                {error}
+              </p>
+            )}
+          </div>
+
+          <div className="pointer-events-none absolute right-[-60px] bottom-[-40px] hidden h-[486px] w-[560px] xl:block">
+            <Image
+              src="/images/cta-man.jpg"
+              alt=""
+              aria-hidden
+              fill
+              sizes="560px"
+              className="object-contain object-right-bottom"
+            />
+          </div>
+        </section>
+      </main>
+
+      {isPickerOpen && (
+        <SelectWorkoutModal
+          workouts={workouts ?? []}
+          isLoading={workouts === null && !pickerError}
+          error={pickerError}
+          onClose={() => setPickerOpen(false)}
+          onStart={(workoutId) => router.push(`/courses/${courseId}/workouts/${workoutId}`)}
+        />
+      )}
+    </div>
+  );
+}

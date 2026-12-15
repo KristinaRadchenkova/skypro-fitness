@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkyFitnessPro
 
-## Getting Started
+Приложение онлайн-тренировок по макету Figma: каталог курсов, карточка курса, профиль с прогрессом и страница урока с видео и заданиями.
 
-First, run the development server:
+Стек: **Next.js 16 (App Router) + TypeScript**, **Tailwind CSS v4**, **ESLint + Prettier**, **Jest + React Testing Library**.
+
+## Быстрый старт
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # при необходимости
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Скрипты
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | dev-сервер |
+| `npm run build` / `npm start` | production-сборка и запуск |
+| `npm run lint` | ESLint (Next core-web-vitals + prettier-совместимость) |
+| `npm run format` | Prettier по всему проекту |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` / `npm run test:ci` | Jest + React Testing Library |
+| `npm run verify` | typecheck → lint → тесты → build |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Переменные окружения
 
-## Learn More
+`NEXT_PUBLIC_API_URL` — базовый адрес API (по умолчанию `https://wedev-api.sky.pro/api/fitness`).
+`NEXT_PUBLIC_API_MODE` — `real` (живой сервер) или `mock` (слепок ответов API из `src/lib/api/mock-data.ts`).
 
-To learn more about Next.js, take a look at the following resources:
+## Страницы
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Маршрут | Экран | Фреймы макета |
+|---|---|---|
+| `/` | Каталог курсов, промо-бабл, «Наверх» | 15:896 |
+| `/login` | Вход и регистрация (переключаются) | 38:716, 38:1076, 38:1140, 38:1186 |
+| `/profile` | Профиль, «Мои курсы» с прогрессом, удаление курса | 33:1846 |
+| `/courses/[id]` | Страница курса: «Подойдет для вас», «Направления», CTA | 29:1050, 38:915 |
+| `/courses/[id]/workouts/[workoutId]` | Урок: видео, упражнения с прогрессом, модалки | 38:1317, 38:1701, 38:1948, 38:2121 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Навигация по обучению (без петель): кнопки «Начать тренировки» / «Продолжить» в профиле и
+«Перейти к тренировкам» на странице купленного курса открывают модалку «Выберите тренировку»
+и ведут сразу на урок `/courses/:id/workouts/:workoutId`; «Начать заново» при 100% сбрасывает
+прогресс курса (`PATCH /courses/:id/reset`).
 
-## Deploy on Vercel
+Логика приложения взята из пояснений к макету (фреймы-заметки 60:2081–60:2092):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` — все курсы из базы;
+- `/courses/[id]` — доступен неавторизованному и не купившему курс, показывает описание;
+- `/profile` — выход из профиля и список приобретённых курсов; клик по тренировке ведёт на страницу урока с видео и заданиями;
+- `/login` — вход и регистрация в одном экране;
+- адаптив для мобильной версии.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Слой API
+
+`src/lib/api/` — единственное место, где описан транспорт:
+
+- `types.ts` — доменные типы, повторяют форму ответов сервера;
+- `client.ts` — `request<T>()`, класс `ApiError`, базовый URL;
+- `endpoints.ts` — по функции на эндпоинт, с переключением на мок в режиме `mock`;
+- `mock-data.ts` — дословный слепок ответов сервера (5 курсов, 20 уроков, 35 упражнений).
+
+Чтобы встроить полноценную документацию API, достаточно поправить `endpoints.ts` и `types.ts` — остальной код работает с этими функциями и не знает про HTTP.
+
+### Официальная документация API
+
+Контракт и исходники сервера лежат в открытом репозитории:
+<https://github.com/AlenaSol/webdev-hw-api> (прежний адрес `GlebkaF/webdev-hw-api`).
+
+- `pages/api/fitness/README.md` — описание эндпоинтов, требований к паролю и формата прогресса;
+- `libs/fitness.js` — серверная логика: валидация, расчёт `workoutCompleted` и `courseCompleted`;
+- `pages/api/fitness/**` — сами роуты.
+
+Из документации добавлены и проверены на живом сервере: `GET /users/me/progress?courseId=…[&workoutId=…]`,
+`PATCH /courses/:courseId/reset` (сброс прогресса курса — кнопка «Начать заново» в профиле),
+`PATCH /courses/:courseId/workouts/:workoutId/reset` (сброс прогресса урока).
+
+### Особенности реального API, выясненные запросами
+
+- Сервер **отклоняет `Content-Type: application/json`** («эта API не умеет работать с этим заголовком»), но принимает тот же JSON как `text/plain`. Поэтому `client.ts` отправляет тело строкой без явного заголовка.
+- `GET /courses/:id` публичный, а `GET /courses/:id/workouts` и `GET /workouts/:id` требуют токен (иначе `401`).
+- Формат прогресса: `PATCH /courses/:courseId/workouts/:workoutId` с телом `{ progressData: number[] }` — массив «сколько повторений сделано» по порядку упражнений. Другие формы (`{exerciseId, quantity}`) сервер отвергает с `500`.
+- Сообщения об ошибках приходят в поле `message` («Неверный пароль», «Пользователь с таким email уже существует») и показываются в форме как есть.
+- Требования к паролю (из `README.md` и `libs/fitness.js`): не менее 6 символов, не менее двух спецсимволов, минимум одна заглавная буква; JWT живёт 7 дней.
+- Длина `progressData` должна совпадать с числом упражнений урока, иначе `500` «Прогресс по тренировкам не валидный!».
+- `workoutCompleted` — все значения `>= quantity`; у урока без упражнений отметка прогресса сразу ставит `workoutCompleted: true`.
+- `courseCompleted` — когда завершены все уроки курса.
+- Повторное добавление курса → `500` «Курс уже был добавлен!»; удаление курса стирает и его `courseProgress`.
+
+## Расчёт прогресса
+
+`src/lib/progress.ts`, проверено тестами:
+
+- упражнение: `сделано / норма`, не больше 100%;
+- урок: среднее по упражнениям; завершён, когда все упражнения на 100% (или сервер поставил `workoutCompleted`);
+- курс: завершённые уроки / все уроки (в макете 2 из 5 = 40%);
+- подпись кнопки: `0%` → «Начать тренировки», `1–99%` → «Продолжить», `100%` → «Начать заново».
+
+## Дизайн-токены
+
+В Tailwind v4 токены живут в `src/app/globals.css` (`@theme`) и совпадают с палитрой макета: акцент `#bcec30`, синий `#00c1ff`, обводки `#d0cece`, фоновые плашки `#f7f7f7`, радиусы 30/46/50 px, тени `0 4px 67px -12px rgba(0,0,0,.13)`. Изображения курсов лежат в `public/images` (сжаты в JPEG из экспортов макета).
+
+## Тесты
+
+35 тестов: расчёт прогресса, форматирование текстов API, транспорт (тело без `application/json`, `Authorization`, `ApiError`) и компоненты (карточка курса, форма входа с полем электронной почты).
