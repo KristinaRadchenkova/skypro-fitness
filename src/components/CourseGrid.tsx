@@ -46,7 +46,7 @@ export function CourseGrid({ onAdd, isBusy }: { onAdd?: (id: string) => void; is
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-[40px] sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-[24px] sm:grid-cols-2 sm:gap-[40px] xl:grid-cols-3">
       {courses.map((course) => (
         <li key={course._id}>
           <CourseCard course={course} onAdd={onAdd} isBusy={isBusy} />

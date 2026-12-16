@@ -119,10 +119,12 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[45px] pb-[100px] sm:px-6 lg:px-0">
-        <div className="flex flex-col gap-[24px]">
-          <h1 className="text-[40px] leading-none font-medium sm:text-[60px]">{course.nameRU}</h1>
-          <p className="text-[18px] text-ink-muted">{splitWorkoutName(workout.name).subtitle}</p>
+      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:px-6 sm:pb-[100px] lg:px-0">
+        <div className="flex flex-col gap-[10px] sm:gap-[24px]">
+          <h1 className="text-[24px] leading-none font-medium sm:text-[60px]">{course.nameRU}</h1>
+          <p className="text-[16px] text-ink-muted sm:text-[18px]">
+            {splitWorkoutName(workout.name).subtitle}
+          </p>
         </div>
 
         {/* Видео урока 1160×639, радиус 30, по центру кнопка Play — плеер встаёт на это место. */}
@@ -134,16 +136,14 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
         />
 
         {/* Блок упражнений: до 3 колонок по 320px с шагом 60px. */}
-        <section className="flex flex-col gap-[40px] rounded-card bg-white p-[24px] shadow-card sm:p-[40px]">
-          <h2 className="text-[24px] leading-[1.1] font-medium sm:text-[32px]">
-            Упражнения тренировки
-          </h2>
+        <section className="flex flex-col gap-[40px] rounded-card bg-white p-[30px] shadow-card sm:p-[40px]">
+          <h2 className="text-[32px] leading-[1.1] font-medium">Упражнения тренировки</h2>
 
           {workout.exercises.length === 0 && (
             <p className="text-[18px] text-ink-muted">В этой тренировке пока нет упражнений.</p>
           )}
 
-          <ul className="grid grid-cols-1 gap-[40px] sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-[24px] sm:grid-cols-2 sm:gap-[40px] xl:grid-cols-3">
             {workout.exercises.map((exercise, index) => (
               <li key={exercise._id} className="flex flex-col gap-[10px]">
                 <p className="text-[18px] text-ink">
@@ -160,11 +160,19 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-[16px]">
-            <Button onClick={() => setProgressOpen(true)} disabled={workout.exercises.length === 0}>
+          <div className="flex flex-col gap-[16px] sm:flex-row sm:flex-wrap">
+            <Button
+              className="w-full sm:w-auto"
+              onClick={() => setProgressOpen(true)}
+              disabled={workout.exercises.length === 0}
+            >
               Заполнить свой прогресс
             </Button>
-            <Button variant="outline" onClick={() => setSelectOpen(true)}>
+            <Button
+              variant="outline"
+              className="w-full sm:w-auto"
+              onClick={() => setSelectOpen(true)}
+            >
               Выбрать тренировку
             </Button>
             {completed && (

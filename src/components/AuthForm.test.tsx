@@ -11,7 +11,6 @@ describe("AuthForm", () => {
   it("показывает поле электронной почты, а не «Логин»", () => {
     render(
       <AuthForm
-        title="Вход"
         fields={loginFields}
         submitLabel="Войти"
         switchLabel="Зарегистрироваться"
@@ -29,7 +28,6 @@ describe("AuthForm", () => {
     const onSubmit = jest.fn().mockResolvedValue(undefined);
     render(
       <AuthForm
-        title="Вход"
         fields={loginFields}
         submitLabel="Войти"
         switchLabel="Зарегистрироваться"
@@ -49,7 +47,6 @@ describe("AuthForm", () => {
     const onSubmit = jest.fn().mockRejectedValue(new Error("Неверный пароль"));
     render(
       <AuthForm
-        title="Вход"
         fields={loginFields}
         submitLabel="Войти"
         switchLabel="Зарегистрироваться"
@@ -69,7 +66,6 @@ describe("AuthForm", () => {
     const onSwitch = jest.fn();
     render(
       <AuthForm
-        title="Вход"
         fields={loginFields}
         submitLabel="Войти"
         switchLabel="Зарегистрироваться"

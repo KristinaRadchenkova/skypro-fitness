@@ -130,16 +130,16 @@ export function CourseScreen({ courseId }: { courseId: string }) {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto flex w-full max-w-content flex-col gap-[60px] px-4 pt-[45px] pb-[100px] sm:px-6 lg:px-0">
+      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[45px] sm:pb-[100px] lg:px-0">
         {/* Баннер курса: 1160×310, радиус 30, название белым 60px. */}
         <section
-          className="relative flex h-[200px] items-start overflow-hidden rounded-card px-[40px] pt-[40px] sm:h-[310px]"
+          className="relative flex h-[389px] items-start overflow-hidden rounded-card px-[30px] pt-[30px] sm:h-[310px] sm:px-[40px] sm:pt-[40px]"
           style={{ backgroundColor: theme.color }}
         >
-          <h1 className="relative z-10 max-w-[300px] text-[40px] leading-[1.1] font-medium text-white sm:text-[60px]">
+          <h1 className="relative z-10 max-w-[300px] text-[32px] leading-[1.1] font-medium text-white sm:text-[60px]">
             {course.nameRU}
           </h1>
-          <div className="absolute top-[-231px] left-[368px] h-[683px] w-[1023px] max-w-none">
+          <div className="absolute top-[-57px] left-[-230px] h-[557px] w-[795px] max-w-none sm:top-[-231px] sm:left-[368px] sm:h-[683px] sm:w-[1023px]">
             <Image
               src={theme.image}
               alt=""
@@ -153,15 +153,15 @@ export function CourseScreen({ courseId }: { courseId: string }) {
         </section>
 
         {/* «Подойдет для вас, если:» — тёмные карточки с зелёными номерами. */}
-        <section className="flex flex-col gap-[40px]">
-          <h2 className="text-[28px] leading-[1.1] font-semibold sm:text-[40px]">
+        <section className="flex flex-col gap-[24px] sm:gap-[40px]">
+          <h2 className="text-[24px] leading-[1.1] font-medium sm:text-[40px] sm:font-semibold">
             Подойдет для вас, если:
           </h2>
           <ul className="flex flex-wrap gap-[17px]">
             {course.fitting.map((item, index) => (
               <li
                 key={item}
-                className="flex items-center gap-[25px] rounded-[28px] p-[20px]"
+                className="flex w-full items-center gap-[25px] rounded-[28px] p-[20px] sm:w-auto"
                 style={{
                   backgroundImage:
                     "linear-gradient(141.62deg, rgb(21, 23, 32) 34.98%, rgb(30, 33, 46) 91.5%)",
@@ -170,7 +170,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
                 <span className="text-[75px] leading-[1.35] font-medium text-accent">
                   {index + 1}
                 </span>
-                <p className="max-w-[323px] text-[20px] leading-[1.1] text-white sm:text-[24px]">
+                <p className="max-w-[323px] text-[18px] leading-[1.1] text-white sm:text-[24px]">
                   {item}
                 </p>
               </li>
@@ -179,13 +179,15 @@ export function CourseScreen({ courseId }: { courseId: string }) {
         </section>
 
         {/* «Направления» — салатовая плашка. */}
-        <section className="flex flex-col gap-[40px]">
-          <h2 className="text-[28px] leading-[1.1] font-semibold sm:text-[40px]">Направления</h2>
-          <ul className="grid grid-cols-1 gap-x-[124px] gap-y-[34px] rounded-[28px] bg-accent p-[30px] sm:grid-cols-2 xl:grid-cols-3">
+        <section className="flex flex-col gap-[24px] sm:gap-[40px]">
+          <h2 className="text-[24px] leading-[1.1] font-medium sm:text-[40px] sm:font-semibold">
+            Направления
+          </h2>
+          <ul className="grid grid-cols-1 gap-x-[124px] gap-y-[24px] rounded-[28px] bg-accent p-[30px] sm:grid-cols-2 sm:gap-y-[34px] xl:grid-cols-3">
             {course.directions.map((direction) => (
               <li key={direction} className="flex items-start gap-[8px]">
                 <SparkleIcon className="size-[26px] shrink-0" />
-                <span className="text-[20px] leading-[1.1] sm:text-[24px]">{direction}</span>
+                <span className="text-[24px] leading-[1.1]">{direction}</span>
               </li>
             ))}
           </ul>
@@ -194,11 +196,11 @@ export function CourseScreen({ courseId }: { courseId: string }) {
         {/* Нижний CTA-баннер: «Начните путь к новому телу» + список преимуществ + кнопка. */}
         <section className="relative overflow-hidden rounded-card bg-white p-[30px] shadow-card sm:p-[40px]">
           <div className="relative z-10 flex max-w-[437px] flex-col gap-[28px]">
-            <h2 className="text-[36px] leading-none font-medium sm:text-[60px]">
+            <h2 className="text-[32px] leading-[1.1] font-medium sm:text-[60px]">
               Начните путь
               <br />к новому телу
             </h2>
-            <ul className="list-disc pl-[24px] text-[18px] text-ink opacity-60 sm:text-[24px]">
+            <ul className="list-disc space-y-[9px] pl-[24px] text-[18px] text-ink opacity-60 sm:text-[24px]">
               <li>проработка всех групп мышц</li>
               <li>тренировка суставов</li>
               <li>улучшение циркуляции крови</li>
@@ -207,11 +209,20 @@ export function CourseScreen({ courseId }: { courseId: string }) {
             </ul>
 
             {isOwned ? (
-              <Button onClick={() => setPickerOpen(true)} size="full">
+              <Button
+                onClick={() => setPickerOpen(true)}
+                size="none"
+                className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
+              >
                 {ctaLabel}
               </Button>
             ) : (
-              <Button onClick={handleAdd} size="full" disabled={isBusy}>
+              <Button
+                onClick={handleAdd}
+                disabled={isBusy}
+                size="none"
+                className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
+              >
                 {isBusy ? "Добавляем…" : ctaLabel}
               </Button>
             )}

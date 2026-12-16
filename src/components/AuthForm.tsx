@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "./Button";
+import { Logo } from "./Logo";
 
 type Field = {
   name: string;
@@ -11,7 +12,6 @@ type Field = {
 };
 
 type Props = {
-  title: string;
   fields: Field[];
   submitLabel: string;
   /** Текст ссылки-переключателя между входом и регистрацией. */
@@ -29,15 +29,7 @@ type Props = {
  * По правке заказчика поле «Логин» заменено на адрес электронной почты:
  * type="email" + подпись «Эл. почта» (как в макете регистрации, фрейм 38:1088).
  */
-export function AuthForm({
-  title,
-  fields,
-  submitLabel,
-  switchLabel,
-  onSwitch,
-  onSubmit,
-  error,
-}: Props) {
+export function AuthForm({ fields, submitLabel, switchLabel, onSwitch, onSubmit, error }: Props) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((field) => [field.name, ""])),
   );
@@ -64,10 +56,11 @@ export function AuthForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full max-w-[360px] flex-col items-center gap-[48px] rounded-card bg-white p-[40px] shadow-modal"
+      className="flex w-full max-w-[343px] flex-col items-center gap-[48px] rounded-card bg-white px-[31.5px] py-[40px] shadow-modal sm:max-w-[360px] sm:p-[40px]"
       noValidate
     >
-      <h1 className="text-[28px] leading-[1.1] font-medium">{title}</h1>
+      {/* В макете (фреймы 38:716, 38:1076) логотип 220×35 стоит внутри карточки, шапки-заголовка нет. */}
+      <Logo />
 
       <div className="flex w-full flex-col gap-[34px]">
         <div className="flex w-full flex-col gap-[10px]">

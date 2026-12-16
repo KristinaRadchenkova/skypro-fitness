@@ -45,9 +45,9 @@ export function HomeScreen() {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto w-full max-w-content px-4 pt-[45px] pb-[100px] sm:px-6 lg:px-0">
+      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[45px] sm:pb-[100px] lg:px-0">
         <div className="relative">
-          <h1 className="w-full max-w-[947px] text-[40px] leading-none font-medium sm:text-[52px] xl:text-[60px]">
+          <h1 className="w-full max-w-[947px] text-[32px] leading-[1.1] font-medium sm:text-[52px] sm:leading-none xl:text-[60px]">
             Начните заниматься спортом <br className="hidden xl:block" />и улучшите качество жизни
           </h1>
 
@@ -71,11 +71,11 @@ export function HomeScreen() {
           </p>
         )}
 
-        <div className="mt-[50px]">
+        <div className="mt-[34px] sm:mt-[50px]">
           <CourseGrid onAdd={handleAdd} isBusy={isBusy} />
         </div>
 
-        <div className="mt-[80px] flex justify-center">
+        <div className="mt-[24px] flex justify-center sm:mt-[80px]">
           <Button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Наверх"

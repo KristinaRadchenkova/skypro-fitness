@@ -42,10 +42,12 @@ export function Header() {
   const loginName = user?.email.split("@")[0] ?? "";
 
   return (
-    <header className="mx-auto flex w-full max-w-content items-start justify-between gap-6 px-4 pt-[50px] sm:px-6 lg:px-0">
+    <header className="mx-auto flex w-full max-w-content items-start justify-between gap-6 px-4 pt-[40px] sm:px-6 sm:pt-[50px] lg:px-0">
       <div className="flex flex-col gap-[15px]">
         <Logo />
-        <p className="text-[18px] text-ink opacity-50">Онлайн-тренировки для занятий дома</p>
+        <p className="hidden text-[18px] text-ink opacity-50 sm:block">
+          Онлайн-тренировки для занятий дома
+        </p>
       </div>
 
       {user ? (
@@ -55,13 +57,13 @@ export function Header() {
             aria-expanded={isMenuOpen}
             aria-haspopup="menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex items-center gap-[16px]"
+            className="flex items-center gap-[10px] sm:gap-[16px]"
           >
             {/* Порядок как в макете (фрейм 38:1026): аватар 50px → имя 24px → стрелка 11px. */}
-            <ProfileIcon className="size-[50px] shrink-0" />
+            <ProfileIcon className="size-[36px] shrink-0 sm:size-[50px]" />
             <span className="hidden text-[24px] text-ink sm:inline">{loginName}</span>
             <ChevronDownIcon
-              className={`size-[11px] shrink-0 transition-transform ${
+              className={`size-[8px] shrink-0 transition-transform sm:size-[11px] ${
                 isMenuOpen ? "rotate-180" : ""
               }`}
             />
@@ -84,8 +86,8 @@ export function Header() {
               <Button
                 variant="outline"
                 role="menuitem"
-                size="full"
-                className="mt-[8px] px-[18px] py-[10px] text-[16px]"
+                size="menu"
+                className="mt-[8px]"
                 onClick={() => {
                   setMenuOpen(false);
                   logout();
@@ -97,7 +99,7 @@ export function Header() {
           )}
         </div>
       ) : (
-        <ButtonLink href="/login" className="shrink-0">
+        <ButtonLink href="/login" size="compact" className="shrink-0">
           Войти
         </ButtonLink>
       )}

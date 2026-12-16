@@ -10,8 +10,12 @@ import { ProgressBar } from "./ProgressBar";
 
 /**
  * Карточка курса в двух вариантах из макета:
- *  - "catalog" (фрейм 15:905): картинка 360×325, название, параметры, кнопка «+»;
- *  - "profile" (фрейм 33:1849): то же плюс прогресс и кнопка действия.
+ *  - "catalog" (фрейм 15:905, мобильный 44:2635): картинка 325, название, параметры, кнопка «+»;
+ *  - "profile" (фрейм 33:1849, мобильный 48:3784): то же плюс прогресс и кнопка действия.
+ *
+ * Мобильные отличия по макету (375px): карточка 343px, название 24px (десктоп 32px),
+ * внутренние отступы 21.5px (десктоп 30px), кнопка действия 16px (десктоп 18px).
+ * Вся карточка кликабельна (ссылка-оверлей), кнопки «+»/«−»/CTA лежат выше неё (z-20).
  */
 type Props = {
   course: Course;
@@ -25,6 +29,8 @@ type Props = {
   onStart?: (courseId: string) => void;
   isBusy?: boolean;
 };
+
+const ctaSize = "w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]";
 
 export function CourseCard({
   course,
@@ -41,6 +47,12 @@ export function CourseCard({
 
   return (
     <article className="relative flex w-full flex-col items-center overflow-hidden rounded-card bg-white pb-[15px] shadow-card">
+      <Link
+        href={`/courses/${course._id}`}
+        aria-label={`Открыть курс «${course.nameRU}»`}
+        className="absolute inset-0 z-10"
+      />
+
       <div className="relative h-[325px] w-full overflow-hidden">
         <Image
           src={theme.image}
@@ -57,7 +69,7 @@ export function CourseCard({
             aria-label={`Добавить курс «${course.nameRU}»`}
             disabled={isBusy}
             onClick={() => onAdd(course._id)}
-            className="absolute top-[20px] right-[20px] rounded-full transition-transform hover:scale-105 disabled:opacity-60"
+            className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
           >
             <PlusCircleIcon />
           </button>
@@ -70,16 +82,22 @@ export function CourseCard({
             title="Удалить курс"
             disabled={isBusy}
             onClick={() => onRemove(course._id)}
-            className="absolute top-[20px] right-[20px] rounded-full transition-transform hover:scale-105 disabled:opacity-60"
+            className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
           >
             <MinusCircleIcon />
           </button>
         )}
       </div>
 
-      <div className="flex w-full flex-col gap-[20px] px-[30px] pt-[24px]">
+      <div
+        className={`flex w-full flex-col px-[21.5px] pt-[24px] sm:px-[30px] ${
+          isProfile ? "gap-[40px]" : ""
+        }`}
+      >
         <div className="flex flex-col gap-[20px]">
-          <h3 className="text-[32px] leading-[1.1] font-medium text-ink">{course.nameRU}</h3>
+          <h3 className="text-[24px] leading-[1.1] font-medium text-ink sm:text-[32px]">
+            {course.nameRU}
+          </h3>
 
           <div className="flex flex-wrap gap-x-[6px] gap-y-[6px]">
             <MetaChip icon={<CalendarIcon />}>{course.durationInDays} дней</MetaChip>
@@ -99,27 +117,32 @@ export function CourseCard({
 
         {isProfile &&
           (percent >= 100 && onRestart ? (
-            <Button size="full" disabled={isBusy} onClick={() => onRestart(course._id)}>
+            <Button
+              size="none"
+              className={`relative z-20 ${ctaSize}`}
+              disabled={isBusy}
+              onClick={() => onRestart(course._id)}
+            >
               {courseCtaLabel(percent)}
             </Button>
           ) : onStart ? (
-            <Button size="full" disabled={isBusy} onClick={() => onStart(course._id)}>
+            <Button
+              size="none"
+              className={`relative z-20 ${ctaSize}`}
+              disabled={isBusy}
+              onClick={() => onStart(course._id)}
+            >
               {courseCtaLabel(percent)}
             </Button>
           ) : (
-            <ButtonLink href={`/courses/${course._id}`} size="full">
+            <ButtonLink
+              href={`/courses/${course._id}`}
+              size="none"
+              className={`relative z-20 ${ctaSize}`}
+            >
               {courseCtaLabel(percent)}
             </ButtonLink>
           ))}
-
-        {!isProfile && (
-          <Link
-            href={`/courses/${course._id}`}
-            className="mb-[15px] text-[16px] text-ink-muted hover:text-blue-primary"
-          >
-            Подробнее о курсе
-          </Link>
-        )}
       </div>
     </article>
   );

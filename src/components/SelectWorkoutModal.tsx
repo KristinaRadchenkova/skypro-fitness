@@ -31,7 +31,7 @@ export function SelectWorkoutModal({
   const selected = picked ?? workouts[0]?._id ?? null;
 
   return (
-    <Modal title="Выберите тренировку" onClose={onClose} testId="select-workout">
+    <Modal title="Выберите тренировку" onClose={onClose} testId="select-workout" wide dense>
       <div className="flex flex-col gap-[24px]">
         {isLoading && <p className="text-[18px] text-ink-muted">Загружаем тренировки…</p>}
 

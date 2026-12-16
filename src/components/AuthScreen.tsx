@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
-import { Logo } from "@/components/Logo";
 import { useAuth } from "@/lib/auth/AuthContext";
 
 type Mode = "login" | "signup";
@@ -25,11 +24,8 @@ export function AuthScreen() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-[32px] bg-surface-page p-4">
-      <Logo />
-
       <AuthForm
         key={mode}
-        title={isLogin ? "Вход" : "Регистрация"}
         submitLabel={isLogin ? "Войти" : "Зарегистрироваться"}
         switchLabel={isLogin ? "Зарегистрироваться" : "Войти"}
         onSwitch={() => setMode(isLogin ? "signup" : "login")}

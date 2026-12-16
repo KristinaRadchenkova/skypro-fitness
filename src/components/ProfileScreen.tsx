@@ -158,24 +158,31 @@ export function ProfileScreen() {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto w-full max-w-content px-4 pt-[60px] pb-[100px] sm:px-6 lg:px-0">
-        <h1 className="text-[40px] leading-[1.1] font-semibold">Профиль</h1>
+      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[60px] sm:pb-[100px] lg:px-0">
+        <h1 className="text-[24px] leading-[1.1] font-semibold sm:text-[40px]">Профиль</h1>
 
-        <section className="mt-[40px] flex flex-col gap-[30px] rounded-card bg-white p-[30px] shadow-card sm:flex-row sm:items-start sm:gap-[33px]">
-          <ProfileIcon className="size-[120px] shrink-0 sm:size-[197px]" />
+        <section className="mt-[24px] flex flex-col gap-[30px] rounded-card bg-white p-[30px] shadow-card sm:mt-[40px] sm:flex-row sm:items-start sm:gap-[33px]">
+          <ProfileIcon className="mx-auto size-[141px] shrink-0 sm:mx-0 sm:size-[197px]" />
 
-          <div className="flex flex-col gap-[44px]">
-            <div className="flex flex-col gap-[30px]">
-              <p className="text-[32px] leading-[1.1] font-medium">{loginName}</p>
-              <p className="text-[18px]">Логин: {user.email}</p>
+          <div className="flex w-full flex-col gap-[20px] sm:gap-[44px]">
+            <div className="flex flex-col gap-[20px] sm:gap-[30px]">
+              <p className="text-[24px] leading-[1.1] font-medium sm:text-[32px]">{loginName}</p>
+              <p className="text-[16px] sm:text-[18px]">Логин: {user.email}</p>
             </div>
-            <Button variant="outline" className="w-full sm:w-[192px]" onClick={logout}>
+            <Button
+              variant="outline"
+              size="none"
+              className="w-full px-[26px] py-[16px] text-[16px] sm:w-[192px] sm:text-[18px]"
+              onClick={logout}
+            >
               Выйти
             </Button>
           </div>
         </section>
 
-        <h2 className="mt-[60px] text-[40px] leading-[1.1] font-semibold">Мои курсы</h2>
+        <h2 className="mt-[24px] text-[24px] leading-[1.1] font-semibold sm:mt-[60px] sm:text-[40px]">
+          Мои курсы
+        </h2>
 
         {error && (
           <p role="alert" className="mt-[20px] text-[16px] text-red-600">
@@ -190,7 +197,7 @@ export function ProfileScreen() {
             Пока нет курсов. Выберите подходящий на главной странице.
           </p>
         ) : (
-          <ul className="mt-[40px] grid grid-cols-1 gap-[40px] sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-[24px] grid grid-cols-1 gap-[24px] sm:mt-[40px] sm:grid-cols-2 sm:gap-[40px] xl:grid-cols-3">
             {visibleCourses.map((course) => {
               const progress = user.courseProgress.find((item) => item.courseId === course._id);
               const completed =

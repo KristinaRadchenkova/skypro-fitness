@@ -31,7 +31,7 @@ export function WorkoutVideo({
   const hasVideo = normalized.length > 0;
 
   return (
-    <div className="relative h-[220px] w-full overflow-hidden rounded-card bg-black/5 sm:h-[420px] xl:h-[639px]">
+    <div className="relative h-[189px] w-full overflow-hidden rounded-card bg-black/5 sm:h-[420px] xl:h-[639px]">
       {isPlaying && hasVideo ? (
         <iframe
           src={normalized}
@@ -60,10 +60,10 @@ export function WorkoutVideo({
               aria-label="Воспроизвести видео тренировки"
               className="absolute inset-0 flex items-center justify-center transition-colors hover:bg-black/5"
             >
-              <PlayIcon className="size-[80px] sm:size-[156px]" />
+              <PlayIcon className="size-[46px] sm:size-[156px]" />
             </button>
           ) : (
-            <div className="absolute inset-x-0 bottom-[24px] left-[24px] inline-flex w-fit rounded-pill bg-white/90 px-[20px] py-[12px] text-[16px] text-ink-soft">
+            <div className="absolute bottom-[16px] left-[16px] inline-flex w-fit rounded-pill bg-white/90 px-[16px] py-[10px] text-[14px] text-ink-soft sm:bottom-[24px] sm:left-[24px] sm:px-[20px] sm:py-[12px] sm:text-[16px]">
               Видео для этого урока пока не добавлено
             </div>
           )}

@@ -9,11 +9,16 @@ export function Modal({
   onClose,
   children,
   testId,
+  wide = false,
+  dense = false,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   testId?: string;
+  /** «Выберите тренировку» шире (460px на десктопе) и с полями 30px на мобиле. */
+  wide?: boolean;
+  dense?: boolean;
 }) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -41,7 +46,7 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         data-testid={testId}
-        className="relative flex max-h-[90vh] w-full max-w-[426px] flex-col gap-[40px] overflow-y-auto rounded-card bg-white p-[40px] shadow-modal"
+        className={`relative flex max-h-[90vh] w-full flex-col gap-[40px] overflow-y-auto rounded-card bg-white shadow-modal ${wide ? "max-w-[343px] sm:max-w-[460px]" : "max-w-[343px] sm:max-w-[426px]"} ${dense ? "p-[30px] sm:p-[40px]" : "p-[40px]"}`}
       >
         <div className="flex items-start justify-between gap-[16px]">
           <h2 className="text-[32px] leading-[1.1] font-medium">{title}</h2>
