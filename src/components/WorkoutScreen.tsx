@@ -166,7 +166,9 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
               onClick={() => setProgressOpen(true)}
               disabled={workout.exercises.length === 0}
             >
-              Заполнить свой прогресс
+              {workoutProgress?.progressData?.length
+                ? "Обновить свой прогресс"
+                : "Заполнить свой прогресс"}
             </Button>
             <Button
               variant="outline"

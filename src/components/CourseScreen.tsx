@@ -127,7 +127,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
       : "Добавить курс";
 
   return (
-    <div className="min-h-screen bg-surface-page">
+    <div className="min-h-screen overflow-x-clip bg-surface-page">
       <Header />
 
       <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[45px] sm:pb-[100px] lg:px-0">
@@ -193,60 +193,104 @@ export function CourseScreen({ courseId }: { courseId: string }) {
           </ul>
         </section>
 
-        {/* Нижний CTA-баннер: «Начните путь к новому телу» + список преимуществ + кнопка. */}
-        <section className="relative overflow-hidden rounded-card bg-white p-[30px] shadow-card sm:p-[40px]">
-          <div className="relative z-10 flex max-w-[437px] flex-col gap-[28px]">
-            <h2 className="text-[32px] leading-[1.1] font-medium sm:text-[60px]">
-              Начните путь
-              <br />к новому телу
-            </h2>
-            <ul className="list-disc space-y-[9px] pl-[24px] text-[18px] text-ink opacity-60 sm:text-[24px]">
-              <li>проработка всех групп мышц</li>
-              <li>тренировка суставов</li>
-              <li>улучшение циркуляции крови</li>
-              <li>упражнения заряжают бодростью</li>
-              <li>помогают противостоять стрессам</li>
-            </ul>
-
-            {isOwned ? (
-              <Button
-                onClick={() => setPickerOpen(true)}
-                size="none"
-                className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
-              >
-                {ctaLabel}
-              </Button>
-            ) : (
-              <Button
-                onClick={handleAdd}
-                disabled={isBusy}
-                size="none"
-                className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
-              >
-                {isBusy ? "Добавляем…" : ctaLabel}
-              </Button>
-            )}
-
-            {notice && (
-              <p role="status" className="text-[16px] text-ink-soft">
-                {notice}
-              </p>
-            )}
-            {error && (
-              <p role="alert" className="text-[16px] text-red-600">
-                {error}
-              </p>
-            )}
+        {/* Нижний CTA-баннер: «Начните путь к новому телу» + список преимуществ + кнопка.
+            Декор — из макета:
+              • мобилка (фрейм 47:2983): Group 1597880552 / Group 1597880503 — зелёная линия
+                (cta-ring-mobile.svg, 474.9×372.3) и атлет (cta-man.png) ЗА карточкой; группа
+                выступает над ней на 265px и уходит влево на 70px за край;
+              • десктоп (фрейм 29:1050): та же линия 1160×545 внутри карточки (по её маске)
+                и атлет 635×635 поверх карточки, заходя за её верхний край на 120px. */}
+        {/* Отступ сверху как в макете: 156px на мобиле (115→1633 при конце блока 1477),
+            102px на десктопе — в этот зазор и выступает декор. С учётом gap-[40px]/[60px]. */}
+        <section className="relative mt-[116px] sm:mt-[42px]">
+          {/* Мобильный декор — под карточкой */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-[-265px] left-[-70px] z-0 h-[455px] w-[482px] xl:hidden"
+          >
+            <Image
+              src="/images/cta-ring-mobile.svg"
+              alt=""
+              width={475}
+              height={372}
+              className="absolute top-[86px] left-0 h-[372px] w-[475px]"
+            />
+            <Image
+              src="/images/cta-man.png"
+              alt=""
+              width={520}
+              height={547}
+              unoptimized
+              className="absolute top-[30px] left-[149px] h-[364px] w-[352px]"
+            />
           </div>
 
-          <div className="pointer-events-none absolute right-[-60px] bottom-[-40px] hidden h-[486px] w-[560px] xl:block">
+          <div className="relative z-10 overflow-hidden rounded-card bg-white p-[30px] shadow-card sm:p-[40px]">
             <Image
-              src="/images/cta-man.jpg"
+              src="/images/cta-ring-desktop.svg"
               alt=""
               aria-hidden
+              width={1160}
+              height={545}
+              className="pointer-events-none absolute top-0 left-0 hidden h-auto w-full xl:block"
+            />
+            <div className="relative z-10 flex max-w-[437px] flex-col gap-[28px]">
+              <h2 className="text-[32px] leading-[1.1] font-medium sm:text-[60px]">
+                Начните путь
+                <br />к новому телу
+              </h2>
+              <ul className="list-disc space-y-[9px] pl-[24px] text-[18px] text-ink opacity-60 sm:text-[24px]">
+                <li>проработка всех групп мышц</li>
+                <li>тренировка суставов</li>
+                <li>улучшение циркуляции крови</li>
+                <li>упражнения заряжают бодростью</li>
+                <li>помогают противостоять стрессам</li>
+              </ul>
+
+              {isOwned ? (
+                <Button
+                  onClick={() => setPickerOpen(true)}
+                  size="none"
+                  className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
+                >
+                  {ctaLabel}
+                </Button>
+              ) : (
+                <Button
+                  onClick={handleAdd}
+                  disabled={isBusy}
+                  size="none"
+                  className="w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]"
+                >
+                  {isBusy ? "Добавляем…" : ctaLabel}
+                </Button>
+              )}
+
+              {notice && (
+                <p role="status" className="text-[16px] text-ink-soft">
+                  {notice}
+                </p>
+              )}
+              {error && (
+                <p role="alert" className="text-[16px] text-red-600">
+                  {error}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Десктопный атлет — поверх карточки */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-[-120px] left-[558px] z-20 hidden h-[635px] w-[635px] xl:block"
+          >
+            <Image
+              src="/images/cta-man.png"
+              alt=""
               fill
-              sizes="560px"
-              className="object-contain object-right-bottom"
+              unoptimized
+              sizes="635px"
+              className="object-contain"
             />
           </div>
         </section>

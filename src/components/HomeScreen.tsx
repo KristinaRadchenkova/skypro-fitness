@@ -75,7 +75,7 @@ export function HomeScreen() {
           <CourseGrid onAdd={handleAdd} isBusy={isBusy} />
         </div>
 
-        <div className="mt-[24px] flex justify-center sm:mt-[80px]">
+        <div className="mt-[24px] flex justify-end pr-[16px] sm:mt-[80px] sm:justify-center sm:pr-0">
           <Button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Наверх"

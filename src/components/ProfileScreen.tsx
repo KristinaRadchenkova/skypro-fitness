@@ -220,6 +220,16 @@ export function ProfileScreen() {
             })}
           </ul>
         )}
+
+        {/* Кнопка «Наверх» — в мобильном макете профиля (фрейм 48:3932), на десктопе её нет. */}
+        <div className="mt-[24px] flex justify-end pr-[16px] sm:hidden">
+          <Button
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Наверх"
+          >
+            Наверх ↑
+          </Button>
+        </div>
       </main>
 
       {pickerCourseId && (

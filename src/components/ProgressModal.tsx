@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { Workout } from "@/lib/api";
 import { Button } from "./Button";
 import { cleanExerciseName } from "@/lib/format";
@@ -28,19 +29,36 @@ export function ProgressModal({
   );
   const [isSaving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** После успешного PATCH показываем «Ваш прогресс засчитан!» (фрейм 38:2031). */
+  const [isAccepted, setAccepted] = useState(false);
 
   const handleSave = async () => {
     setSaving(true);
     setError(null);
     try {
       await onSave(values.map((value) => Math.max(0, Number(value) || 0)));
-      onClose();
+      setAccepted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Не удалось сохранить прогресс");
     } finally {
       setSaving(false);
     }
   };
+
+  if (isAccepted) {
+    return (
+      <Modal title="Ваш прогресс засчитан!" onClose={onClose} testId="progress-accepted">
+        <Image
+          src="/images/check-circle.svg"
+          alt=""
+          aria-hidden
+          width={68}
+          height={68}
+          className="mx-auto size-[68px]"
+        />
+      </Modal>
+    );
+  }
 
   return (
     <Modal title="Мой прогресс" onClose={onClose} testId="progress-modal">
