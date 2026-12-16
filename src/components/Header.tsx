@@ -55,11 +55,16 @@ export function Header() {
             aria-expanded={isMenuOpen}
             aria-haspopup="menu"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex items-center gap-[15px]"
+            className="flex items-center gap-[16px]"
           >
+            {/* Порядок как в макете (фрейм 38:1026): аватар 50px → имя 24px → стрелка 11px. */}
+            <ProfileIcon className="size-[50px] shrink-0" />
             <span className="hidden text-[24px] text-ink sm:inline">{loginName}</span>
-            <ProfileIcon />
-            <ChevronDownIcon className={`transition-transform ${isMenuOpen ? "rotate-180" : ""}`} />
+            <ChevronDownIcon
+              className={`size-[11px] shrink-0 transition-transform ${
+                isMenuOpen ? "rotate-180" : ""
+              }`}
+            />
           </button>
 
           {isMenuOpen && (
