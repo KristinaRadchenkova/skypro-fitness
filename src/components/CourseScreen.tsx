@@ -221,7 +221,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
               width={520}
               height={547}
               unoptimized
-              className="absolute top-[30px] left-[149px] h-[364px] w-[352px]"
+              className="absolute top-[30px] left-[179px] h-[364px] w-[352px]"
             />
           </div>
 
