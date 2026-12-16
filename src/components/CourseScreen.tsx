@@ -130,7 +130,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
     <div className="min-h-screen overflow-x-clip bg-surface-page">
       <Header />
 
-      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[45px] sm:pb-[100px] lg:px-0">
+      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[60px] sm:pb-[100px] lg:px-0">
         {/* Баннер курса: 1160×310, радиус 30, название белым 60px. */}
         <section
           className="relative flex h-[389px] items-start overflow-hidden rounded-card px-[30px] pt-[30px] sm:h-[310px] sm:px-[40px] sm:pt-[40px]"
@@ -157,11 +157,11 @@ export function CourseScreen({ courseId }: { courseId: string }) {
           <h2 className="text-[24px] leading-[1.1] font-medium sm:text-[40px] sm:font-semibold">
             Подойдет для вас, если:
           </h2>
-          <ul className="flex flex-wrap gap-[17px]">
+          <ul className="flex flex-wrap gap-[17px] xl:grid xl:grid-cols-[368fr_431fr_327fr]">
             {course.fitting.map((item, index) => (
               <li
                 key={item}
-                className="flex w-full items-center gap-[25px] rounded-[28px] p-[20px] sm:w-auto"
+                className="flex w-full items-center gap-[25px] rounded-[28px] p-[20px]"
                 style={{
                   backgroundImage:
                     "linear-gradient(141.62deg, rgb(21, 23, 32) 34.98%, rgb(30, 33, 46) 91.5%)",

@@ -13,7 +13,7 @@ import { Header } from "./Header";
  * заголовок 60px, промо-бабл «Измени своё тело за полгода!», сетка курсов, кнопка «Наверх ↑».
  */
 export function HomeScreen() {
-  const { token, user, refreshUser } = useAuth();
+  const { token, refreshUser } = useAuth();
   const router = useRouter();
   const [isBusy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export function HomeScreen() {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[45px] sm:pb-[100px] lg:px-0">
+      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[60px] sm:pb-[81px] lg:px-0">
         <div className="relative">
           <h1 className="w-full max-w-[947px] text-[32px] leading-[1.1] font-medium sm:text-[52px] sm:leading-none xl:text-[60px]">
             Начните заниматься спортом <br className="hidden xl:block" />и улучшите качество жизни
@@ -75,7 +75,7 @@ export function HomeScreen() {
           <CourseGrid onAdd={handleAdd} isBusy={isBusy} />
         </div>
 
-        <div className="mt-[24px] flex justify-end pr-[16px] sm:mt-[80px] sm:justify-center sm:pr-0">
+        <div className="mt-[24px] flex justify-end pr-[16px] sm:mt-[34px] sm:justify-center sm:pr-0">
           <Button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Наверх"
@@ -84,11 +84,6 @@ export function HomeScreen() {
           </Button>
         </div>
 
-        {user && (
-          <p className="mt-[16px] text-center text-[14px] text-ink-muted">
-            Вы вошли как {user.email}
-          </p>
-        )}
       </main>
     </div>
   );

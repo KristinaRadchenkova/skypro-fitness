@@ -51,7 +51,7 @@ export function Header() {
       </div>
 
       {user ? (
-        <div ref={menuRef} className="relative flex items-center gap-[15px]">
+        <div ref={menuRef} className="relative flex items-center gap-[15px] sm:-mt-[4px]">
           <button
             type="button"
             aria-expanded={isMenuOpen}

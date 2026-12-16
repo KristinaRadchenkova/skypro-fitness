@@ -119,7 +119,7 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:px-6 sm:pb-[100px] lg:px-0">
+      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[25px] sm:pb-[100px] lg:px-0">
         <div className="flex flex-col gap-[10px] sm:gap-[24px]">
           <h1 className="text-[24px] leading-none font-medium sm:text-[60px]">{course.nameRU}</h1>
           <p className="text-[16px] text-ink-muted sm:text-[18px]">

@@ -108,7 +108,7 @@ export function CourseCard({
           </div>
 
           {isProfile && (
-            <div className="flex flex-col gap-[10px] pt-[17px]">
+            <div className="flex flex-col gap-[10px]">
               <p className="text-[18px] text-ink">Прогресс {percent}%</p>
               <ProgressBar percent={percent} label={`Прогресс курса «${course.nameRU}»`} />
             </div>
