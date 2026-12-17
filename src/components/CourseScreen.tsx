@@ -234,6 +234,17 @@ export function CourseScreen({ courseId }: { courseId: string }) {
               height={545}
               className="pointer-events-none absolute top-0 left-0 hidden h-auto w-full xl:block"
             />
+            {/* Чёрный штрих у плеча атлета — Vector 6094 из макета (фрейм 29:1050):
+                вектор 31:1373, 50×42.5 в точке (872, 1198.6) фрейма, т.е. относительно
+                карточки left=729 top=29; сам SVG 54×46.3 с выходом за габарит узла. */}
+            <Image
+              src="/images/cta-stroke.svg"
+              alt=""
+              aria-hidden
+              width={54}
+              height={46}
+              className="pointer-events-none absolute top-[29px] left-[729px] hidden h-[46px] w-[54px] xl:block"
+            />
             <div className="relative z-10 flex max-w-[437px] flex-col gap-[28px]">
               <h2 className="text-[32px] leading-[1.1] font-medium sm:text-[60px]">
                 Начните путь
@@ -279,10 +290,15 @@ export function CourseScreen({ courseId }: { courseId: string }) {
             </div>
           </div>
 
-          {/* Десктопный атлет — поверх карточки */}
+          {/* Десктопный атлет — поверх карточки.
+              Геометрия из Figma (фрейм 29:1050, узел 31:1366): картинка 1024×1024 стоит
+              квадратом 604.5 на (699.0, 1049.4), сама фигура внутри неё — 79%×83%,
+              т.е. на странице (766.3, 1098.4) размером 478×503. По рендер-сверке
+              (силуэт + IoU с макетом) фигура встаёт точно при left=652 top=-56
+              относительно карточки. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute top-[-120px] left-[558px] z-20 hidden h-[635px] w-[635px] xl:block"
+            className="pointer-events-none absolute top-[-56px] left-[652px] z-20 hidden h-[503px] w-[478px] xl:block"
           >
             <Image
               src="/images/cta-man.png"
