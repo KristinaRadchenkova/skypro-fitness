@@ -139,7 +139,10 @@ export function CourseScreen({ courseId }: { courseId: string }) {
           <h1 className="relative z-10 max-w-[300px] text-[32px] leading-[1.1] font-medium text-white sm:text-[60px]">
             {course.nameRU}
           </h1>
-          <div className="absolute top-[-57px] left-[-230px] h-[557px] w-[795px] max-w-none sm:top-[-231px] sm:left-[368px] sm:h-[683px] sm:w-[1023px]">
+          {/* Фото позиционируется от ПРАВОГО края карточки (right −231px, как в макете 1440),
+              поэтому при сужении окна карточка обрезает картинку слева, а фигура остаётся видна.
+              Мобилка (фрейм 44:2420) обрезает слева изначально — left −230px. */}
+          <div className="absolute top-[-57px] left-[-230px] h-[557px] w-[795px] max-w-none sm:top-[-231px] sm:right-[-231px] sm:left-auto sm:h-[683px] sm:w-[1023px]">
             <Image
               src={theme.image}
               alt=""
