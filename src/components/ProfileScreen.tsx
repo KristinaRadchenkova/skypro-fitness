@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "./Button";
 import { CourseCard } from "./CourseCard";
 import { Header } from "./Header";
+import { ScrollTop } from "./ScrollTop";
 import { ProfileIcon } from "./icons";
 import { SelectWorkoutModal } from "./SelectWorkoutModal";
 
@@ -221,15 +222,8 @@ export function ProfileScreen() {
           </ul>
         )}
 
-        {/* Кнопка «Наверх» — в мобильном макете профиля (фрейм 48:3932), на десктопе её нет. */}
-        <div className="mt-[24px] flex justify-end pr-[16px] sm:hidden">
-          <Button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Наверх"
-          >
-            Наверх ↑
-          </Button>
-        </div>
+        {/* Кнопка «Наверх» — на всех ширинах (в макете была только в мобильном профиле). */}
+        <ScrollTop />
       </main>
 
       {pickerCourseId && (

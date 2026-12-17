@@ -9,6 +9,7 @@ import { courseTheme } from "@/lib/course-theme";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "./Button";
 import { Header } from "./Header";
+import { ScrollTop } from "./ScrollTop";
 import { SparkleIcon } from "./icons";
 import { SelectWorkoutModal } from "./SelectWorkoutModal";
 
@@ -315,6 +316,8 @@ export function CourseScreen({ courseId }: { courseId: string }) {
             />
           </div>
         </section>
+
+        <ScrollTop offsetClass="mt-0 sm:-mt-[20px]" />
       </main>
 
       {isPickerOpen && (

@@ -10,6 +10,7 @@ import { isWorkoutCompleted, workoutExercisesPercent } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "./Button";
 import { Header } from "./Header";
+import { ScrollTop } from "./ScrollTop";
 import { ProgressBar } from "./ProgressBar";
 import { ProgressModal } from "./ProgressModal";
 import { SelectWorkoutModal } from "./SelectWorkoutModal";
@@ -182,6 +183,8 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
             )}
           </div>
         </section>
+
+        <ScrollTop offsetClass="mt-0" />
       </main>
 
       {isProgressOpen && (

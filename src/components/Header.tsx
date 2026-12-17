@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { Button, ButtonLink } from "./Button";
 import { Logo } from "./Logo";
 import { ChevronDownIcon, ProfileIcon } from "./icons";
+import { NavBar } from "./NavBar";
 
 /**
  * Шапка страниц.
@@ -48,6 +49,8 @@ export function Header() {
         <p className="hidden text-[18px] text-ink opacity-50 sm:block">
           Онлайн-тренировки для занятий дома
         </p>
+        {/* Строка навигации — дополнительная фича, в макете её нет. */}
+        <NavBar />
       </div>
 
       {user ? (

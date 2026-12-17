@@ -141,3 +141,12 @@ export function useAuth(): AuthState {
   }
   return context;
 }
+
+/**
+ * Мягкий вариант useAuth для декоративных элементов (например, строки навигации):
+ * вне AuthProvider возвращает null вместо исключения — так компонент можно
+ * рендерить в изолированных тестах и в статичных экранах.
+ */
+export function useOptionalAuth(): AuthState | null {
+  return useContext(AuthContext);
+}

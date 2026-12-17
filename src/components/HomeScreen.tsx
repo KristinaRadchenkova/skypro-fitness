@@ -4,9 +4,9 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { addCourse, removeCourse } from "@/lib/api";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { Button } from "./Button";
 import { CourseGrid } from "./CourseGrid";
 import { Header } from "./Header";
+import { ScrollTop } from "./ScrollTop";
 
 /**
  * Главная страница (фрейм 15:896):
@@ -102,14 +102,7 @@ export function HomeScreen() {
           />
         </div>
 
-        <div className="mt-[24px] flex justify-end pr-[16px] sm:mt-[34px] sm:justify-center sm:pr-0">
-          <Button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Наверх"
-          >
-            Наверх ↑
-          </Button>
-        </div>
+        <ScrollTop />
 
       </main>
     </div>

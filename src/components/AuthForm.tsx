@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "./Button";
 import { Logo } from "./Logo";
+import { NavBar } from "./NavBar";
 
 type Field = {
   name: string;
@@ -59,8 +60,12 @@ export function AuthForm({ fields, submitLabel, switchLabel, onSwitch, onSubmit,
       className="flex w-full max-w-[343px] flex-col items-center gap-[48px] rounded-card bg-white px-[31.5px] py-[40px] shadow-modal sm:max-w-[360px] sm:p-[40px]"
       noValidate
     >
-      {/* В макете (фреймы 38:716, 38:1076) логотип 220×35 стоит внутри карточки, шапки-заголовка нет. */}
-      <Logo />
+      {/* В макете (фреймы 38:716, 38:1076) логотип 220×35 стоит внутри карточки, шапки-заголовка нет.
+          Строка навигации под логотипом — дополнительная фича сверх макета. */}
+      <div className="flex w-full flex-col items-center gap-[12px]">
+        <Logo />
+        <NavBar />
+      </div>
 
       <div className="flex w-full flex-col gap-[34px]">
         <div className="flex w-full flex-col gap-[10px]">

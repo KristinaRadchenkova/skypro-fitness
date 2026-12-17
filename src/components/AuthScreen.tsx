@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { ScrollTop } from "./ScrollTop";
 
 type Mode = "login" | "signup";
 
@@ -82,13 +83,16 @@ export function AuthScreen() {
         }}
       />
 
-      <button
-        type="button"
-        onClick={() => router.push("/")}
-        className="text-[16px] text-ink-muted hover:text-ink"
-      >
-        На главную
-      </button>
+      <div className="flex flex-col items-center gap-[16px]">
+        <button
+          type="button"
+          onClick={() => router.push("/")}
+          className="text-[16px] text-ink-muted hover:text-ink"
+        >
+          На главную
+        </button>
+        <ScrollTop offsetClass="mt-[24px] w-full" />
+      </div>
     </div>
   );
 }
