@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { addCourse } from "@/lib/api";
+import { addCourse, removeCourse } from "@/lib/api";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "./Button";
 import { CourseGrid } from "./CourseGrid";
@@ -13,7 +13,7 @@ import { Header } from "./Header";
  * заголовок 60px, промо-бабл «Измени своё тело за полгода!», сетка курсов, кнопка «Наверх ↑».
  */
 export function HomeScreen() {
-  const { token, refreshUser } = useAuth();
+  const { token, user, refreshUser } = useAuth();
   const router = useRouter();
   const [isBusy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -34,6 +34,28 @@ export function HomeScreen() {
         setNotice("Курс добавлен в «Мой профиль»");
       } catch (cause) {
         setNotice(cause instanceof Error ? cause.message : "Не удалось добавить курс");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [token, refreshUser, router],
+  );
+
+  const handleRemove = useCallback(
+    async (courseId: string) => {
+      if (!token) {
+        router.push("/login");
+        return;
+      }
+
+      setBusy(true);
+      setNotice(null);
+      try {
+        await removeCourse(token, courseId);
+        await refreshUser();
+        setNotice("Курс убран из «Моего профиля»");
+      } catch (cause) {
+        setNotice(cause instanceof Error ? cause.message : "Не удалось убрать курс");
       } finally {
         setBusy(false);
       }
@@ -72,7 +94,12 @@ export function HomeScreen() {
         )}
 
         <div className="mt-[34px] sm:mt-[50px]">
-          <CourseGrid onAdd={handleAdd} isBusy={isBusy} />
+          <CourseGrid
+            onAdd={handleAdd}
+            onRemove={handleRemove}
+            selectedIds={user?.selectedCourses ?? []}
+            isBusy={isBusy}
+          />
         </div>
 
         <div className="mt-[24px] flex justify-end pr-[16px] sm:mt-[34px] sm:justify-center sm:pr-0">

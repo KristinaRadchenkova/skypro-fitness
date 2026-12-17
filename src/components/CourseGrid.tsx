@@ -9,7 +9,18 @@ import { CourseCard } from "./CourseCard";
  * Каталог курсов (фрейм 15:896): сетка карточек 3 в ряд, рабочая колонка 1160px.
  * Данные — GET /courses; карточка «+» добавляет курс через POST /users/me/courses.
  */
-export function CourseGrid({ onAdd, isBusy }: { onAdd?: (id: string) => void; isBusy?: boolean }) {
+export function CourseGrid({
+  onAdd,
+  onRemove,
+  selectedIds = [],
+  isBusy,
+}: {
+  onAdd?: (id: string) => void;
+  onRemove?: (id: string) => void;
+  /** id курсов из user.selectedCourses — у них вместо «+» показывается «-». */
+  selectedIds?: string[];
+  isBusy?: boolean;
+}) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +60,13 @@ export function CourseGrid({ onAdd, isBusy }: { onAdd?: (id: string) => void; is
     <ul className="grid grid-cols-1 gap-[24px] sm:grid-cols-2 sm:gap-[40px] xl:grid-cols-3">
       {courses.map((course) => (
         <li key={course._id}>
-          <CourseCard course={course} onAdd={onAdd} isBusy={isBusy} />
+          <CourseCard
+            course={course}
+            onAdd={onAdd}
+            onRemove={onRemove}
+            isSelected={selectedIds.includes(course._id)}
+            isBusy={isBusy}
+          />
         </li>
       ))}
     </ul>

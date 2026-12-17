@@ -36,6 +36,18 @@ describe("CourseCard", () => {
     expect(onAdd).toHaveBeenCalledWith("ab1c3f");
   });
 
+  it("в каталоге у выбранного курса вместо «+» показывает «−» и убирает курс", async () => {
+    const onAdd = jest.fn();
+    const onRemove = jest.fn();
+    render(<CourseCard course={course} onAdd={onAdd} onRemove={onRemove} isSelected />);
+
+    expect(screen.queryByRole("button", { name: /Добавить курс/i })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Убрать курс/i }));
+
+    expect(onRemove).toHaveBeenCalledWith("ab1c3f");
+    expect(onAdd).not.toHaveBeenCalled();
+  });
+
   it("в варианте профиля показывает прогресс и подпись кнопки по проценту", () => {
     render(<CourseCard course={course} variant="profile" percent={40} />);
 

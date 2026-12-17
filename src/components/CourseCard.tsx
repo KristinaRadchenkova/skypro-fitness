@@ -23,6 +23,8 @@ type Props = {
   percent?: number;
   onAdd?: (courseId: string) => void;
   onRemove?: (courseId: string) => void;
+  /** Курс уже в «Моём профиле»: в каталоге вместо «+» показываем «-» (клик убирает курс). */
+  isSelected?: boolean;
   /** Кнопка «Начать заново» при 100% — сбрасывает прогресс курса (PATCH /courses/:id/reset). */
   onRestart?: (courseId: string) => void;
   /** «Начать тренировки» / «Продолжить» — открывает выбор тренировки курса. */
@@ -38,6 +40,7 @@ export function CourseCard({
   percent = 0,
   onAdd,
   onRemove,
+  isSelected = false,
   onRestart,
   onStart,
   isBusy = false,
@@ -63,17 +66,31 @@ export function CourseCard({
           style={{ backgroundColor: theme.color }}
         />
 
-        {variant === "catalog" && onAdd && (
-          <button
-            type="button"
-            aria-label={`Добавить курс «${course.nameRU}»`}
-            disabled={isBusy}
-            onClick={() => onAdd(course._id)}
-            className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
-          >
-            <PlusCircleIcon />
-          </button>
-        )}
+        {variant === "catalog" &&
+          (isSelected
+            ? onRemove && (
+                <button
+                  type="button"
+                  aria-label={`Убрать курс «${course.nameRU}» из профиля`}
+                  title="Убрать курс"
+                  disabled={isBusy}
+                  onClick={() => onRemove(course._id)}
+                  className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
+                >
+                  <MinusCircleIcon color={theme.color} />
+                </button>
+              )
+            : onAdd && (
+                <button
+                  type="button"
+                  aria-label={`Добавить курс «${course.nameRU}»`}
+                  disabled={isBusy}
+                  onClick={() => onAdd(course._id)}
+                  className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
+                >
+                  <PlusCircleIcon color={theme.color} />
+                </button>
+              ))}
 
         {isProfile && onRemove && (
           <button
@@ -84,7 +101,7 @@ export function CourseCard({
             onClick={() => onRemove(course._id)}
             className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
           >
-            <MinusCircleIcon />
+            <MinusCircleIcon color={theme.color} />
           </button>
         )}
       </div>

@@ -46,20 +46,21 @@ export function SignalIcon({ className = "size-[18px]" }: IconProps) {
   );
 }
 
-export function PlusCircleIcon({ className = "size-8" }: IconProps) {
+/** Знак «+»/«−» в белом круге: цвет знака совпадает с цветом карточки курса (knockout, как в макете). */
+export function PlusCircleIcon({ className = "size-8", color = "#202020" }: IconProps & { color?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
       <circle cx="16" cy="16" r="15" fill="white" />
-      <path d="M16 10v12M10 16h12" stroke="#202020" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M16 10v12M10 16h12" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function MinusCircleIcon({ className = "size-8" }: IconProps) {
+export function MinusCircleIcon({ className = "size-8", color = "#202020" }: IconProps & { color?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
       <circle cx="16" cy="16" r="15" fill="white" />
-      <path d="M10 16h12" stroke="#202020" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M10 16h12" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
