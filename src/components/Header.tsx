@@ -42,7 +42,7 @@ export function Header() {
   const loginName = user?.email.split("@")[0] ?? "";
 
   return (
-    <header className="mx-auto flex w-full max-w-content items-start justify-between gap-6 px-4 pt-[40px] sm:px-6 sm:pt-[50px] lg:px-0">
+    <header className="mx-auto flex w-full max-w-shell items-start justify-between gap-6 px-4 pt-[40px] sm:px-6 sm:pt-[50px]">
       <div className="flex flex-col gap-[15px]">
         <Logo />
         <p className="hidden text-[18px] text-ink opacity-50 sm:block">

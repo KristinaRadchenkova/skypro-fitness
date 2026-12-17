@@ -95,7 +95,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
     return (
       <div className="min-h-screen bg-surface-page">
         <Header />
-        <p className="mx-auto max-w-content px-4 py-[80px] text-[18px] text-ink-muted sm:px-6 lg:px-0">
+        <p className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-ink-muted sm:px-6">
           Загружаем курс…
         </p>
       </div>
@@ -108,7 +108,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
         <Header />
         <p
           role="alert"
-          className="mx-auto max-w-content px-4 py-[80px] text-[18px] text-red-600 sm:px-6 lg:px-0"
+          className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-red-600 sm:px-6"
         >
           {error}
         </p>
@@ -130,7 +130,7 @@ export function CourseScreen({ courseId }: { courseId: string }) {
     <div className="min-h-screen overflow-x-clip bg-surface-page">
       <Header />
 
-      <main className="mx-auto flex w-full max-w-content flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[60px] sm:pb-[100px] lg:px-0">
+      <main className="mx-auto flex w-full max-w-shell flex-col gap-[40px] px-4 pt-[40px] pb-[30px] sm:gap-[60px] sm:px-6 sm:pt-[60px] sm:pb-[100px]">
         {/* Баннер курса: 1160×310, радиус 30, название белым 60px. */}
         <section
           className="relative flex h-[389px] items-start overflow-hidden rounded-card px-[30px] pt-[30px] sm:h-[310px] sm:px-[40px] sm:pt-[40px]"

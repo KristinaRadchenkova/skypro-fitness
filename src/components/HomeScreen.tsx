@@ -45,7 +45,7 @@ export function HomeScreen() {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[60px] sm:pb-[81px] lg:px-0">
+      <main className="mx-auto w-full max-w-shell px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[60px] sm:pb-[81px]">
         <div className="relative">
           <h1 className="w-full max-w-[947px] text-[32px] leading-[1.1] font-medium sm:text-[52px] sm:leading-none xl:text-[60px]">
             Начните заниматься спортом <br className="hidden xl:block" />и улучшите качество жизни

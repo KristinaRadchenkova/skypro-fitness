@@ -143,7 +143,7 @@ export function ProfileScreen() {
     return (
       <div className="min-h-screen bg-surface-page">
         <Header />
-        <p className="mx-auto max-w-content px-4 py-[80px] text-[18px] text-ink-muted sm:px-6 lg:px-0">
+        <p className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-ink-muted sm:px-6">
           Загружаем профиль…
         </p>
       </div>
@@ -158,7 +158,7 @@ export function ProfileScreen() {
     <div className="min-h-screen bg-surface-page">
       <Header />
 
-      <main className="mx-auto w-full max-w-content px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[25px] sm:pb-[100px] lg:px-0">
+      <main className="mx-auto w-full max-w-shell px-4 pt-[40px] pb-[30px] sm:px-6 sm:pt-[25px] sm:pb-[100px]">
         <h1 className="text-[24px] leading-[1.1] font-semibold sm:text-[40px]">Профиль</h1>
 
         <section className="mt-[24px] flex flex-col gap-[30px] rounded-card bg-white p-[30px] shadow-card sm:mt-[40px] sm:flex-row sm:items-start sm:gap-[33px]">
