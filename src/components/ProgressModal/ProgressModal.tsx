@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Workout } from "@/lib/api";
-import { Button } from "./Button";
+import { Button } from "@/components/Button";
 import { cleanExerciseName } from "@/lib/format";
-import { Modal } from "./Modal";
+import { Modal } from "@/components/Modal";
 
 /**
  * Модальное окно «Мой прогресс» (фрейм 38:1799).

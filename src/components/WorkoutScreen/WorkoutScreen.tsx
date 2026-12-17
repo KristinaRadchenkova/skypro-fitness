@@ -8,13 +8,13 @@ import { courseTheme } from "@/lib/course-theme";
 import { cleanExerciseName, splitWorkoutName } from "@/lib/format";
 import { isWorkoutCompleted, workoutExercisesPercent } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { Button } from "./Button";
-import { Header } from "./Header";
-import { ScrollTop } from "./ScrollTop";
-import { ProgressBar } from "./ProgressBar";
-import { ProgressModal } from "./ProgressModal";
-import { SelectWorkoutModal } from "./SelectWorkoutModal";
-import { WorkoutVideo } from "./WorkoutVideo";
+import { Button } from "@/components/Button";
+import { Header } from "@/components/Header";
+import { ScrollTop } from "@/components/ScrollTop";
+import { ProgressBar } from "@/components/ProgressBar";
+import { ProgressModal } from "@/components/ProgressModal";
+import { SelectWorkoutModal } from "@/components/SelectWorkoutModal";
+import { WorkoutVideo } from "@/components/WorkoutVideo";
 
 /**
  * Страница тренировки (фреймы 38:1317 / 38:1701 / 38:1948).

@@ -4,9 +4,10 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { addCourse, removeCourse } from "@/lib/api";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { CourseGrid } from "./CourseGrid";
-import { Header } from "./Header";
-import { ScrollTop } from "./ScrollTop";
+import { AuthModal } from "@/components/AuthModal";
+import { CourseGrid } from "@/components/CourseGrid";
+import { Header } from "@/components/Header";
+import { ScrollTop } from "@/components/ScrollTop";
 
 /**
  * Главная страница (фрейм 15:896):
@@ -17,20 +18,18 @@ export function HomeScreen() {
   const router = useRouter();
   const [isBusy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // Гость нажимает «+» — показываем окно входа (фрейм 38:716) вместо перехода на /login.
+  const [isAuthOpen, setAuthOpen] = useState(false);
+  const [pendingCourseId, setPendingCourseId] = useState<string | null>(null);
 
-  const handleAdd = useCallback(
-    async (courseId: string) => {
-      // Гость не может добавить курс — уводим на вход (в макете кнопка ведёт в авторизацию).
-      if (!token) {
-        router.push("/login");
-        return;
-      }
-
+  /** Добавление курса с готовым токеном — вызывается и по клику, и после входа в модалке. */
+  const addWithToken = useCallback(
+    async (courseId: string, authToken: string) => {
       setBusy(true);
       setNotice(null);
       try {
-        await addCourse(token, courseId);
-        await refreshUser();
+        await addCourse(authToken, courseId);
+        await refreshUser(authToken);
         setNotice("Курс добавлен в «Мой профиль»");
       } catch (cause) {
         setNotice(cause instanceof Error ? cause.message : "Не удалось добавить курс");
@@ -38,7 +37,22 @@ export function HomeScreen() {
         setBusy(false);
       }
     },
-    [token, refreshUser, router],
+    [refreshUser],
+  );
+
+  const handleAdd = useCallback(
+    async (courseId: string) => {
+      // Гость не может добавить курс — открываем модальное окно входа,
+      // а выбранный курс запоминаем, чтобы добавить его сразу после авторизации.
+      if (!token) {
+        setPendingCourseId(courseId);
+        setAuthOpen(true);
+        return;
+      }
+
+      await addWithToken(courseId, token);
+    },
+    [token, addWithToken],
   );
 
   const handleRemove = useCallback(
@@ -103,8 +117,24 @@ export function HomeScreen() {
         </div>
 
         <ScrollTop />
-
       </main>
+
+      {isAuthOpen && (
+        <AuthModal
+          onClose={() => {
+            setAuthOpen(false);
+            setPendingCourseId(null);
+          }}
+          onSuccess={(authToken) => {
+            // login() отдаёт готовый токен — добавляем курс сразу, не дожидаясь
+            // перерисовки контекста, иначе замыкание handleAdd держит token = null.
+            setAuthOpen(false);
+            const courseId = pendingCourseId;
+            setPendingCourseId(null);
+            if (courseId) void addWithToken(courseId, authToken);
+          }}
+        />
+      )}
     </div>
   );
 }

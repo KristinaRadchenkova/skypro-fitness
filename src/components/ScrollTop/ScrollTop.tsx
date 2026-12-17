@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "./Button";
+import { Button } from "@/components/Button";
 
 /**
  * Кнопка «Наверх ↑» внизу страницы — есть на всех страницах.
@@ -17,13 +17,8 @@ import { Button } from "./Button";
  */
 export function ScrollTop({ offsetClass = "mt-[40px]" }: { offsetClass?: string }) {
   return (
-    <div
-      className={`flex justify-end pr-[16px] sm:justify-center sm:pr-0 ${offsetClass}`}
-    >
-      <Button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Наверх"
-      >
+    <div className={`flex justify-end pr-[16px] sm:justify-center sm:pr-0 ${offsetClass}`}>
+      <Button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Наверх">
         Наверх ↑
       </Button>
     </div>

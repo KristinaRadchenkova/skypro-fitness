@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Course } from "@/lib/api";
 import { getCourses } from "@/lib/api";
-import { CourseCard } from "./CourseCard";
+import { CourseCard } from "@/components/CourseCard";
 
 /**
  * Каталог курсов (фрейм 15:896): сетка карточек 3 в ряд, рабочая колонка 1160px.

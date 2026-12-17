@@ -7,11 +7,12 @@ import { addCourse, getCourse, getCourseWorkouts } from "@/lib/api";
 import type { Course, Workout } from "@/lib/api";
 import { courseTheme } from "@/lib/course-theme";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { Button } from "./Button";
-import { Header } from "./Header";
-import { ScrollTop } from "./ScrollTop";
-import { SparkleIcon } from "./icons";
-import { SelectWorkoutModal } from "./SelectWorkoutModal";
+import { Button } from "@/components/Button";
+import { AuthModal } from "@/components/AuthModal";
+import { Header } from "@/components/Header";
+import { ScrollTop } from "@/components/ScrollTop";
+import { SparkleIcon } from "@/components/icons";
+import { SelectWorkoutModal } from "@/components/SelectWorkoutModal";
 
 /**
  * Страница курса.
@@ -38,6 +39,8 @@ export function CourseScreen({ courseId }: { courseId: string }) {
   const [workouts, setWorkouts] = useState<Workout[] | null>(null);
   const [pickerError, setPickerError] = useState<string | null>(null);
   const [isPickerOpen, setPickerOpen] = useState(false);
+  // Гость нажимает «Добавить курс» — показываем окно входа (фрейм 38:716).
+  const [isAuthOpen, setAuthOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -73,24 +76,33 @@ export function CourseScreen({ courseId }: { courseId: string }) {
     return () => controller.abort();
   }, [courseId, token, isOwned]);
 
+  const addWithToken = useCallback(
+    async (authToken: string) => {
+      setBusy(true);
+      setError(null);
+      try {
+        await addCourse(authToken, courseId);
+        await refreshUser(authToken);
+        setNotice("Курс добавлен в «Мой профиль»");
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Не удалось добавить курс");
+      } finally {
+        setBusy(false);
+      }
+    },
+    [courseId, refreshUser],
+  );
+
   const handleAdd = useCallback(async () => {
+    // Гость не может добавить курс — открываем модальное окно входа,
+    // а сам курс добавится сразу после авторизации.
     if (!token) {
-      router.push("/login");
+      setAuthOpen(true);
       return;
     }
 
-    setBusy(true);
-    setError(null);
-    try {
-      await addCourse(token, courseId);
-      await refreshUser();
-      setNotice("Курс добавлен в «Мой профиль»");
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Не удалось добавить курс");
-    } finally {
-      setBusy(false);
-    }
-  }, [token, courseId, refreshUser, router]);
+    await addWithToken(token);
+  }, [token, addWithToken]);
 
   if (isLoading) {
     return (
@@ -319,6 +331,16 @@ export function CourseScreen({ courseId }: { courseId: string }) {
 
         <ScrollTop offsetClass="mt-0 sm:-mt-[20px]" />
       </main>
+
+      {isAuthOpen && (
+        <AuthModal
+          onClose={() => setAuthOpen(false)}
+          onSuccess={(authToken) => {
+            setAuthOpen(false);
+            void addWithToken(authToken);
+          }}
+        />
+      )}
 
       {isPickerOpen && (
         <SelectWorkoutModal

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { normalizeVideoUrl } from "@/lib/video";
-import { PlayIcon } from "./icons";
+import { PlayIcon } from "@/components/icons";
 
 /**
  * Видео-блок урока по макету (фрейм 38:1317): 1160×639, радиус 30, превью + кнопка Play 156px.

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import type { Workout } from "@/lib/api";
-import { Button } from "./Button";
-import { CheckIcon } from "./icons";
+import { Button } from "@/components/Button";
+import { CheckIcon } from "@/components/icons";
 import { splitWorkoutName } from "@/lib/format";
-import { Modal } from "./Modal";
+import { Modal } from "@/components/Modal";
 
 /**
  * Модальное окно выбора тренировки (фрейм 38:2121):

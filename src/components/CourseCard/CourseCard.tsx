@@ -3,10 +3,16 @@ import Link from "next/link";
 import type { Course } from "@/lib/api";
 import { courseTheme } from "@/lib/course-theme";
 import { courseCtaLabel, coursePercent } from "@/lib/progress";
-import { Button, ButtonLink } from "./Button";
-import { MetaChip } from "./MetaChip";
-import { CalendarIcon, ClockIcon, MinusCircleIcon, PlusCircleIcon, SignalIcon } from "./icons";
-import { ProgressBar } from "./ProgressBar";
+import { Button, ButtonLink } from "@/components/Button";
+import { MetaChip } from "@/components/MetaChip";
+import {
+  CalendarIcon,
+  ClockIcon,
+  MinusCircleIcon,
+  PlusCircleIcon,
+  SignalIcon,
+} from "@/components/icons";
+import { ProgressBar } from "@/components/ProgressBar";
 
 /**
  * Карточка курса в двух вариантах из макета:

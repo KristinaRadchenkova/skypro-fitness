@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "./Button";
-import { Logo } from "./Logo";
-import { NavBar } from "./NavBar";
+import { Button } from "@/components/Button";
+import { Logo } from "@/components/Logo";
+import { NavBar } from "@/components/NavBar";
 
 type Field = {
   name: string;
@@ -21,6 +21,11 @@ type Props = {
   onSubmit: (values: Record<string, string>) => Promise<void>;
   /** Сообщение от API (неверный пароль, занятая почта) — показывается как есть. */
   error?: string | null;
+  /**
+   * Форма внутри модального окна (фрейм 38:716): без собственной карточки
+   * (белый фон, тень, скругление) и без строки навигации — их даёт модалка.
+   */
+  bare?: boolean;
 };
 
 /**
@@ -30,7 +35,15 @@ type Props = {
  * По правке заказчика поле «Логин» заменено на адрес электронной почты:
  * type="email" + подпись «Эл. почта» (как в макете регистрации, фрейм 38:1088).
  */
-export function AuthForm({ fields, submitLabel, switchLabel, onSwitch, onSubmit, error }: Props) {
+export function AuthForm({
+  fields,
+  submitLabel,
+  switchLabel,
+  onSwitch,
+  onSubmit,
+  error,
+  bare = false,
+}: Props) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((field) => [field.name, ""])),
   );
@@ -57,14 +70,18 @@ export function AuthForm({ fields, submitLabel, switchLabel, onSwitch, onSubmit,
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex w-full max-w-[343px] flex-col items-center gap-[48px] rounded-card bg-white px-[31.5px] py-[40px] shadow-modal sm:max-w-[360px] sm:p-[40px]"
+      className={
+        bare
+          ? "flex w-full flex-col items-center gap-[48px]"
+          : "flex w-full max-w-[343px] flex-col items-center gap-[48px] rounded-card bg-white px-[31.5px] py-[40px] shadow-modal sm:max-w-[360px] sm:p-[40px]"
+      }
       noValidate
     >
       {/* В макете (фреймы 38:716, 38:1076) логотип 220×35 стоит внутри карточки, шапки-заголовка нет.
-          Строка навигации под логотипом — дополнительная фича сверх макета. */}
+          Строка навигации под логотипом — дополнительная фича сверх макета; в модалке её не дублируем. */}
       <div className="flex w-full flex-col items-center gap-[12px]">
         <Logo />
-        <NavBar />
+        {!bare && <NavBar />}
       </div>
 
       <div className="flex w-full flex-col gap-[34px]">

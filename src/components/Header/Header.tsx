@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { Button, ButtonLink } from "./Button";
-import { Logo } from "./Logo";
-import { ChevronDownIcon, ProfileIcon } from "./icons";
-import { NavBar } from "./NavBar";
+import { Button, ButtonLink } from "@/components/Button";
+import { Logo } from "@/components/Logo";
+import { ChevronDownIcon, ProfileIcon } from "@/components/icons";
+import { NavBar } from "@/components/NavBar";
 
 /**
  * Шапка страниц.

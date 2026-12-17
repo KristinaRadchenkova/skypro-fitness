@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { ScrollTop } from "./ScrollTop";
+import { ScrollTop } from "@/components/ScrollTop";
 
 type Mode = "login" | "signup";
 

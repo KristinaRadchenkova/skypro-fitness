@@ -18,11 +18,16 @@ type AuthState = {
   /** true, пока идёт первичная проверка сохранённого токена. */
   isLoading: boolean;
   error: string | null;
-  login: (credentials: Credentials) => Promise<void>;
-  register: (payload: SignupPayload) => Promise<void>;
+  /** Возвращает выданный токен — нужен, чтобы сразу продолжить действие после входа. */
+  login: (credentials: Credentials) => Promise<string>;
+  register: (payload: SignupPayload) => Promise<string>;
   logout: () => void;
-  /** Перечитать профиль — нужно после добавления/удаления курса. */
-  refreshUser: () => Promise<void>;
+  /**
+   * Перечитать профиль — нужно после добавления/удаления курса.
+   * Токен можно передать явно: сразу после входа состояние контекста ещё старое,
+   * и замыкание обработчика держит `token = null`.
+   */
+  refreshUser: (tokenOverride?: string) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -93,6 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setError(null);
       const response = await loginRequest(credentials);
       await persist(response.token);
+      return response.token;
     },
     [persist],
   );
@@ -102,6 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setError(null);
       const response = await registerRequest(payload);
       await persist(response.token);
+      return response.token;
     },
     [persist],
   );
@@ -112,10 +119,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
-  const refreshUser = useCallback(async () => {
-    if (!token) return;
-    await loadUser(token);
-  }, [loadUser, token]);
+  const refreshUser = useCallback(
+    async (tokenOverride?: string) => {
+      const activeToken = tokenOverride ?? token;
+      if (!activeToken) return;
+      await loadUser(activeToken);
+    },
+    [loadUser, token],
+  );
 
   const value = useMemo<AuthState>(
     () => ({

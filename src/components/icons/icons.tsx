@@ -47,7 +47,10 @@ export function SignalIcon({ className = "size-[18px]" }: IconProps) {
 }
 
 /** Знак «+»/«−» в белом круге: цвет знака совпадает с цветом карточки курса (knockout, как в макете). */
-export function PlusCircleIcon({ className = "size-8", color = "#202020" }: IconProps & { color?: string }) {
+export function PlusCircleIcon({
+  className = "size-8",
+  color = "#202020",
+}: IconProps & { color?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
       <circle cx="16" cy="16" r="15" fill="white" />
@@ -56,7 +59,10 @@ export function PlusCircleIcon({ className = "size-8", color = "#202020" }: Icon
   );
 }
 
-export function MinusCircleIcon({ className = "size-8", color = "#202020" }: IconProps & { color?: string }) {
+export function MinusCircleIcon({
+  className = "size-8",
+  color = "#202020",
+}: IconProps & { color?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
       <circle cx="16" cy="16" r="15" fill="white" />

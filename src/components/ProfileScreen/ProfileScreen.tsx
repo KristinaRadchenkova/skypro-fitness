@@ -6,12 +6,12 @@ import { getCourseWorkouts, getCourses, removeCourse, resetCourseProgress } from
 import type { Course, Workout } from "@/lib/api";
 import { coursePercent } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { Button } from "./Button";
-import { CourseCard } from "./CourseCard";
-import { Header } from "./Header";
-import { ScrollTop } from "./ScrollTop";
-import { ProfileIcon } from "./icons";
-import { SelectWorkoutModal } from "./SelectWorkoutModal";
+import { Button } from "@/components/Button";
+import { CourseCard } from "@/components/CourseCard";
+import { Header } from "@/components/Header";
+import { ScrollTop } from "@/components/ScrollTop";
+import { ProfileIcon } from "@/components/icons";
+import { SelectWorkoutModal } from "@/components/SelectWorkoutModal";
 
 /**
  * Страница «Профиль» (фрейм 33:1846).
