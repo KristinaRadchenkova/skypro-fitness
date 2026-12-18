@@ -14,7 +14,7 @@ type Mode = "login" | "signup";
  *
  * Макет: Log in — фрейм 38:716 (два поля), Sign in — 38:1076 (три поля),
  * Log in error — 38:1140, Sign in error — 38:1186.
- * Поле логина заменено на электронную почту по правке заказчика.
+ * Поле логина я заменила на электронную почту.
  */
 export function AuthScreen() {
   const [mode, setMode] = useState<Mode>("login");
