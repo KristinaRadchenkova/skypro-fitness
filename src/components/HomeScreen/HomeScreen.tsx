@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { addCourse, removeCourse } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { AuthModal } from "@/components/AuthModal";
 import { CourseGrid } from "@/components/CourseGrid";
@@ -32,7 +33,7 @@ export function HomeScreen() {
         await refreshUser(authToken);
         setNotice("Курс добавлен в «Мой профиль»");
       } catch (cause) {
-        setNotice(cause instanceof Error ? cause.message : "Не удалось добавить курс");
+        setNotice(errorMessage(cause, "Не удалось добавить курс"));
       } finally {
         setBusy(false);
       }
@@ -69,7 +70,7 @@ export function HomeScreen() {
         await refreshUser();
         setNotice("Курс убран из «Моего профиля»");
       } catch (cause) {
-        setNotice(cause instanceof Error ? cause.message : "Не удалось убрать курс");
+        setNotice(errorMessage(cause, "Не удалось убрать курс"));
       } finally {
         setBusy(false);
       }

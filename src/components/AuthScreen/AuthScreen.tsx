@@ -4,9 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { AUTH_FIELDS, authModeText, submitAuth, type AuthMode } from "@/lib/auth/form";
 import { ScrollTop } from "@/components/ScrollTop";
-
-type Mode = "login" | "signup";
 
 /**
  * Страница авторизации (пояснение к макету, фрейм 60:2085): «пользователь должен иметь
@@ -17,68 +16,21 @@ type Mode = "login" | "signup";
  * Поле логина я заменила на электронную почту.
  */
 export function AuthScreen() {
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<AuthMode>("login");
   const { login, register } = useAuth();
   const router = useRouter();
-
-  const isLogin = mode === "login";
+  const { submitLabel, switchLabel, nextMode } = authModeText(mode);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-[32px] bg-surface-page p-4">
       <AuthForm
         key={mode}
-        submitLabel={isLogin ? "Войти" : "Зарегистрироваться"}
-        switchLabel={isLogin ? "Зарегистрироваться" : "Войти"}
-        onSwitch={() => setMode(isLogin ? "signup" : "login")}
-        fields={
-          isLogin
-            ? [
-                {
-                  name: "email",
-                  label: "Эл. почта",
-                  type: "email",
-                  autoComplete: "email",
-                },
-                {
-                  name: "password",
-                  label: "Пароль",
-                  type: "password",
-                  autoComplete: "current-password",
-                },
-              ]
-            : [
-                {
-                  name: "email",
-                  label: "Эл. почта",
-                  type: "email",
-                  autoComplete: "email",
-                },
-                {
-                  name: "password",
-                  label: "Пароль",
-                  type: "password",
-                  autoComplete: "new-password",
-                },
-                {
-                  name: "passwordRepeat",
-                  label: "Повторите пароль",
-                  type: "password",
-                  autoComplete: "new-password",
-                },
-              ]
-        }
+        fields={AUTH_FIELDS[mode]}
+        submitLabel={submitLabel}
+        switchLabel={switchLabel}
+        onSwitch={() => setMode(nextMode)}
         onSubmit={async (values) => {
-          if (isLogin) {
-            await login({ email: values.email, password: values.password });
-            router.push("/profile");
-            return;
-          }
-
-          if (values.password !== values.passwordRepeat) {
-            throw new Error("Пароли не совпадают");
-          }
-
-          await register({ email: values.email, password: values.password });
+          await submitAuth(mode, values, { login, register });
           router.push("/profile");
         }}
       />

@@ -17,7 +17,6 @@ type AuthState = {
   user: User | null;
   /** true, пока идёт первичная проверка сохранённого токена. */
   isLoading: boolean;
-  error: string | null;
   /** Возвращает выданный токен — нужен, чтобы сразу продолжить действие после входа. */
   login: (credentials: Credentials) => Promise<string>;
   register: (payload: SignupPayload) => Promise<string>;
@@ -36,7 +35,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   const loadUser = useCallback(async (nextToken: string) => {
     const profile = await getCurrentUser(nextToken);
@@ -95,7 +93,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (credentials: Credentials) => {
-      setError(null);
       const response = await loginRequest(credentials);
       await persist(response.token);
       return response.token;
@@ -105,7 +102,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = useCallback(
     async (payload: SignupPayload) => {
-      setError(null);
       const response = await registerRequest(payload);
       await persist(response.token);
       return response.token;
@@ -133,13 +129,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       token,
       user,
       isLoading,
-      error,
       login,
       register,
       logout,
       refreshUser,
     }),
-    [token, user, isLoading, error, login, register, logout, refreshUser],
+    [token, user, isLoading, login, register, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -151,13 +146,4 @@ export function useAuth(): AuthState {
     throw new Error("useAuth должен использоваться внутри AuthProvider");
   }
   return context;
-}
-
-/**
- * Мягкий вариант useAuth для декоративных элементов (например, строки навигации):
- * вне AuthProvider возвращает null вместо исключения — так компонент можно
- * рендерить в изолированных тестах и в статичных экранах.
- */
-export function useOptionalAuth(): AuthState | null {
-  return useContext(AuthContext);
 }

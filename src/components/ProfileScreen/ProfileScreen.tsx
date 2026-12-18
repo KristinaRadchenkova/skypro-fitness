@@ -4,11 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getCourseWorkouts, getCourses, removeCourse, resetCourseProgress } from "@/lib/api";
 import type { Course, Workout } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { coursePercent } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "@/components/Button";
 import { CourseCard } from "@/components/CourseCard";
 import { Header } from "@/components/Header";
+import { PageStatus } from "@/components/PageStatus";
 import { ScrollTop } from "@/components/ScrollTop";
 import { ProfileIcon } from "@/components/icons";
 import { SelectWorkoutModal } from "@/components/SelectWorkoutModal";
@@ -62,7 +64,7 @@ export function ProfileScreen() {
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
-        setError(cause instanceof Error ? cause.message : "Не удалось загрузить курсы");
+        setError(errorMessage(cause, "Не удалось загрузить курсы"));
         setLoadedKey(selectedKey);
       });
 
@@ -82,7 +84,7 @@ export function ProfileScreen() {
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
-        setPickerError(cause instanceof Error ? cause.message : "Не удалось загрузить тренировки");
+        setPickerError(errorMessage(cause, "Не удалось загрузить тренировки"));
       })
       .finally(() => {
         if (!cancelled) setPickerLoading(false);
@@ -99,21 +101,31 @@ export function ProfileScreen() {
   );
   const isCoursesLoading = selectedKey.length > 0 && loadedKey !== selectedKey;
 
-  const handleRestart = useCallback(
-    async (courseId: string) => {
+  /** Общий сценарий действий с курсом: запрос с токеном, обновление профиля, ошибка. */
+  const runCourseAction = useCallback(
+    async (action: (activeToken: string) => Promise<void>, fallbackError: string) => {
       if (!token) return;
       setBusy(true);
       setError(null);
       try {
-        await resetCourseProgress(token, courseId);
+        await action(token);
         await refreshUser();
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : "Не удалось сбросить прогресс");
+        setError(errorMessage(cause, fallbackError));
       } finally {
         setBusy(false);
       }
     },
     [token, refreshUser],
+  );
+
+  const handleRestart = useCallback(
+    (courseId: string) =>
+      runCourseAction(
+        (activeToken) => resetCourseProgress(activeToken, courseId),
+        "Не удалось сбросить прогресс",
+      ),
+    [runCourseAction],
   );
 
   const handleStart = useCallback((courseId: string) => {
@@ -124,31 +136,16 @@ export function ProfileScreen() {
   }, []);
 
   const handleRemove = useCallback(
-    async (courseId: string) => {
-      if (!token) return;
-      setBusy(true);
-      setError(null);
-      try {
-        await removeCourse(token, courseId);
-        await refreshUser();
-      } catch (cause) {
-        setError(cause instanceof Error ? cause.message : "Не удалось удалить курс");
-      } finally {
-        setBusy(false);
-      }
-    },
-    [token, refreshUser],
+    (courseId: string) =>
+      runCourseAction(
+        (activeToken) => removeCourse(activeToken, courseId),
+        "Не удалось удалить курс",
+      ),
+    [runCourseAction],
   );
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-surface-page">
-        <Header />
-        <p className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-ink-muted sm:px-6">
-          Загружаем профиль…
-        </p>
-      </div>
-    );
+    return <PageStatus>Загружаем профиль…</PageStatus>;
   }
 
   if (!user) return null;

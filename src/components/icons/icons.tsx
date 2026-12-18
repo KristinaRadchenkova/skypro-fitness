@@ -114,14 +114,6 @@ export function PlayIcon({ className = "size-[156px]" }: IconProps) {
   );
 }
 
-export function PlusIcon({ className = "size-4" }: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-      <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function CheckIcon({ className = "size-4" }: IconProps) {
   return (
     <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>

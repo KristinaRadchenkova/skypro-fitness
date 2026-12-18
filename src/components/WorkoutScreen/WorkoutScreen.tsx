@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { getCourse, getCourseWorkouts, saveWorkoutProgress } from "@/lib/api";
 import type { Course, Workout } from "@/lib/api";
 import { courseTheme } from "@/lib/course-theme";
+import { errorMessage } from "@/lib/errors";
 import { cleanExerciseName, splitWorkoutName } from "@/lib/format";
 import { isWorkoutCompleted, workoutExercisesPercent } from "@/lib/progress";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "@/components/Button";
 import { Header } from "@/components/Header";
+import { PageStatus } from "@/components/PageStatus";
 import { ScrollTop } from "@/components/ScrollTop";
 import { ProgressBar } from "@/components/ProgressBar";
 import { ProgressModal } from "@/components/ProgressModal";
@@ -53,7 +55,7 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
       })
       .catch((cause: unknown) => {
         if (controller.signal.aborted) return;
-        setError(cause instanceof Error ? cause.message : "Не удалось загрузить тренировку");
+        setError(errorMessage(cause, "Не удалось загрузить тренировку"));
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -89,28 +91,11 @@ export function WorkoutScreen({ courseId, workoutId }: { courseId: string; worko
   );
 
   if (isLoading || isAuthLoading) {
-    return (
-      <div className="min-h-screen bg-surface-page">
-        <Header />
-        <p className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-ink-muted sm:px-6">
-          Загружаем тренировку…
-        </p>
-      </div>
-    );
+    return <PageStatus>Загружаем тренировку…</PageStatus>;
   }
 
   if (error || !course || !workout) {
-    return (
-      <div className="min-h-screen bg-surface-page">
-        <Header />
-        <p
-          role="alert"
-          className="mx-auto max-w-shell px-4 py-[80px] text-[18px] text-red-600 sm:px-6"
-        >
-          {error ?? "Тренировка не найдена"}
-        </p>
-      </div>
-    );
+    return <PageStatus tone="error">{error ?? "Тренировка не найдена"}</PageStatus>;
   }
 
   const theme = courseTheme(course.nameEN);

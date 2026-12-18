@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Course } from "@/lib/api";
 import { getCourses } from "@/lib/api";
+import { errorMessage } from "@/lib/errors";
 import { CourseCard } from "@/components/CourseCard";
 
 /**
@@ -35,7 +36,7 @@ export function CourseGrid({
       })
       .catch((cause: unknown) => {
         if (controller.signal.aborted) return;
-        setError(cause instanceof Error ? cause.message : "Не удалось загрузить курсы");
+        setError(errorMessage(cause, "Не удалось загрузить курсы"));
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);

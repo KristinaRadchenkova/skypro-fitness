@@ -11,10 +11,9 @@ export function Modal({
   testId,
   wide = false,
   dense = false,
-  showTitle = true,
   auth = false,
 }: {
-  /** Заголовок окна; при showTitle={false} он остаётся только для aria-label. */
+  /** Заголовок окна; у модалки входа он остаётся только для aria-label. */
   title: string;
   onClose: () => void;
   children: ReactNode;
@@ -23,18 +22,14 @@ export function Modal({
   wide?: boolean;
   dense?: boolean;
   /**
-   * Модалка входа (38:716) — без заголовка: в макете сверху стоит только логотип.
-   * Текст title при этом остаётся в aria-label для скринридеров.
-   */
-  showTitle?: boolean;
-  /**
    * Модалка входа по фрейму 38:716: 360×425 на десктопе, крестик поверх содержимого,
-   * без отдельной строки заголовка (иначе высота уезжает на 64px).
+   * без отдельной строки заголовка (в макете сверху только логотип; иначе высота
+   * уезжает на 64px). Текст title остаётся в aria-label для скринридеров.
    */
   auth?: boolean;
 }) {
   /** Строка заголовка рисуется только когда заголовок нужен визуально. */
-  const header = showTitle && !auth;
+  const header = !auth;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
