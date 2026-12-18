@@ -11,15 +11,6 @@ jest.mock("@/lib/auth/AuthContext", () => ({
     },
     logout: jest.fn(),
   }),
-  // NavBar берёт пользователя мягко: в шапке навигация рендерится в обоих состояниях.
-  useOptionalAuth: () => ({
-    user: {
-      _id: "u1",
-      email: "sergey.petrov96@example.com",
-      selectedCourses: [],
-      courseProgress: [],
-    },
-  }),
 }));
 
 describe("Header", () => {

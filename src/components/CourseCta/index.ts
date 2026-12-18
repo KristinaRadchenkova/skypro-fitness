@@ -1,0 +1,1 @@
+export { CourseCta } from "./CourseCta";

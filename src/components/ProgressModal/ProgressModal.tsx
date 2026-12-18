@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { Workout } from "@/lib/api";
 import { Button } from "@/components/Button";
 import { cleanExerciseName } from "@/lib/format";
+import { errorMessage } from "@/lib/errors";
 import { Modal } from "@/components/Modal";
 
 /**
@@ -39,7 +40,7 @@ export function ProgressModal({
       await onSave(values.map((value) => Math.max(0, Number(value) || 0)));
       setAccepted(true);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Не удалось сохранить прогресс");
+      setError(errorMessage(cause, "Не удалось сохранить прогресс"));
     } finally {
       setSaving(false);
     }

@@ -4,23 +4,16 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Logo } from "@/components/Logo";
 import { NavBar } from "@/components/NavBar";
-
-type Field = {
-  name: string;
-  label: string;
-  type?: "text" | "email" | "password";
-  autoComplete?: string;
-};
+import type { AuthField } from "@/lib/auth/form";
+import { errorMessage } from "@/lib/errors";
 
 type Props = {
-  fields: Field[];
+  fields: AuthField[];
   submitLabel: string;
   /** Текст ссылки-переключателя между входом и регистрацией. */
   switchLabel: string;
   onSwitch: () => void;
   onSubmit: (values: Record<string, string>) => Promise<void>;
-  /** Сообщение от API (неверный пароль, занятая почта) — показывается как есть. */
-  error?: string | null;
   /**
    * Форма внутри модального окна (фрейм 38:716): без собственной карточки
    * (белый фон, тень, скругление) и без строки навигации — их даёт модалка.
@@ -41,7 +34,6 @@ export function AuthForm({
   switchLabel,
   onSwitch,
   onSubmit,
-  error,
   bare = false,
 }: Props) {
   const [values, setValues] = useState<Record<string, string>>(() =>
@@ -57,15 +49,13 @@ export function AuthForm({
     try {
       await onSubmit(values);
     } catch (submitError) {
-      setValidationError(
-        submitError instanceof Error ? submitError.message : "Не удалось выполнить запрос",
-      );
+      setValidationError(errorMessage(submitError, "Не удалось выполнить запрос"));
     } finally {
       setSubmitting(false);
     }
   };
 
-  const message = error ?? validationError;
+  const message = validationError;
 
   return (
     <form

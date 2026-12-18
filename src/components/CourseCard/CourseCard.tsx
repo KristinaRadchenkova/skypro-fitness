@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { Course } from "@/lib/api";
 import { courseTheme } from "@/lib/course-theme";
-import { courseCtaLabel, coursePercent } from "@/lib/progress";
+import { courseCtaLabel } from "@/lib/progress";
 import { Button, ButtonLink } from "@/components/Button";
 import { MetaChip } from "@/components/MetaChip";
 import {
@@ -40,6 +41,37 @@ type Props = {
 
 const ctaSize = "w-full px-[26px] py-[16px] text-[16px] sm:text-[18px]";
 
+const roundButtonClass =
+  "absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60";
+
+/** Круглая кнопка-значок поверх баннера: «+», «−» или удаление курса. */
+function CardIconButton({
+  label,
+  title,
+  disabled,
+  onClick,
+  icon,
+}: {
+  label: string;
+  title?: string;
+  disabled: boolean;
+  onClick: () => void;
+  icon: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={title}
+      disabled={disabled}
+      onClick={onClick}
+      className={roundButtonClass}
+    >
+      {icon}
+    </button>
+  );
+}
+
 export function CourseCard({
   course,
   variant = "catalog",
@@ -75,40 +107,31 @@ export function CourseCard({
         {variant === "catalog" &&
           (isSelected
             ? onRemove && (
-                <button
-                  type="button"
-                  aria-label={`Убрать курс «${course.nameRU}» из профиля`}
+                <CardIconButton
+                  label={`Убрать курс «${course.nameRU}» из профиля`}
                   title="Убрать курс"
                   disabled={isBusy}
                   onClick={() => onRemove(course._id)}
-                  className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
-                >
-                  <MinusCircleIcon color={theme.color} />
-                </button>
+                  icon={<MinusCircleIcon color={theme.color} />}
+                />
               )
             : onAdd && (
-                <button
-                  type="button"
-                  aria-label={`Добавить курс «${course.nameRU}»`}
+                <CardIconButton
+                  label={`Добавить курс «${course.nameRU}»`}
                   disabled={isBusy}
                   onClick={() => onAdd(course._id)}
-                  className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
-                >
-                  <PlusCircleIcon color={theme.color} />
-                </button>
+                  icon={<PlusCircleIcon color={theme.color} />}
+                />
               ))}
 
         {isProfile && onRemove && (
-          <button
-            type="button"
-            aria-label={`Удалить курс «${course.nameRU}»`}
+          <CardIconButton
+            label={`Удалить курс «${course.nameRU}»`}
             title="Удалить курс"
             disabled={isBusy}
             onClick={() => onRemove(course._id)}
-            className="absolute top-[20px] right-[20px] z-20 rounded-full transition-transform hover:scale-105 disabled:opacity-60"
-          >
-            <MinusCircleIcon color={theme.color} />
-          </button>
+            icon={<MinusCircleIcon color={theme.color} />}
+          />
         )}
       </div>
 
@@ -170,5 +193,3 @@ export function CourseCard({
     </article>
   );
 }
-
-export { coursePercent };

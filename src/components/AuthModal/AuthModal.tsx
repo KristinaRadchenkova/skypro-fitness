@@ -4,8 +4,7 @@ import { useState } from "react";
 import { AuthForm } from "@/components/AuthForm";
 import { Modal } from "@/components/Modal";
 import { useAuth } from "@/lib/auth/AuthContext";
-
-type Mode = "login" | "signup";
+import { AUTH_FIELDS, authModeText, submitAuth, type AuthMode } from "@/lib/auth/form";
 
 /**
  * Модальное окно авторизации (фрейм 38:716 Log in / 38:1076 Sign in).
@@ -23,61 +22,23 @@ export function AuthModal({
   onClose: () => void;
   /** Вызывается после успешного входа/регистрации с готовым токеном — окно закрывается. */
   onSuccess?: (token: string) => void;
-  initialMode?: Mode;
+  initialMode?: AuthMode;
 }) {
-  const [mode, setMode] = useState<Mode>(initialMode);
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const { login, register } = useAuth();
-
-  const isLogin = mode === "login";
+  const { title, submitLabel, switchLabel, nextMode } = authModeText(mode);
 
   return (
-    <Modal title={isLogin ? "Вход" : "Регистрация"} onClose={onClose} auth showTitle={false}>
+    <Modal title={title} onClose={onClose} auth>
       <AuthForm
         key={mode}
         bare
-        submitLabel={isLogin ? "Войти" : "Зарегистрироваться"}
-        switchLabel={isLogin ? "Зарегистрироваться" : "Войти"}
-        onSwitch={() => setMode(isLogin ? "signup" : "login")}
-        fields={
-          isLogin
-            ? [
-                { name: "email", label: "Эл. почта", type: "email", autoComplete: "email" },
-                {
-                  name: "password",
-                  label: "Пароль",
-                  type: "password",
-                  autoComplete: "current-password",
-                },
-              ]
-            : [
-                { name: "email", label: "Эл. почта", type: "email", autoComplete: "email" },
-                {
-                  name: "password",
-                  label: "Пароль",
-                  type: "password",
-                  autoComplete: "new-password",
-                },
-                {
-                  name: "passwordRepeat",
-                  label: "Повторите пароль",
-                  type: "password",
-                  autoComplete: "new-password",
-                },
-              ]
-        }
+        fields={AUTH_FIELDS[mode]}
+        submitLabel={submitLabel}
+        switchLabel={switchLabel}
+        onSwitch={() => setMode(nextMode)}
         onSubmit={async (values) => {
-          if (isLogin) {
-            const authToken = await login({ email: values.email, password: values.password });
-            onSuccess?.(authToken);
-            return;
-          }
-
-          if (values.password !== values.passwordRepeat) {
-            throw new Error("Пароли не совпадают");
-          }
-
-          const authToken = await register({ email: values.email, password: values.password });
-          onSuccess?.(authToken);
+          onSuccess?.(await submitAuth(mode, values, { login, register }));
         }}
       />
     </Modal>
